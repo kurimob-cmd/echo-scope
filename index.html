@@ -3,23 +3,22 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ECHO-SCOPE // CRT Oscilloscope & Acoustic Sonar</title>
+<title>ECHO-SCOPE 2400 // CRT Oscilloscope & Acoustic Sonar</title>
 <style>
   :root {
-    --bg-chassis: #151817;
-    --bg-panel: #1c201e;
-    --bg-bezel: #0d100e;
-    --crt-bg: #051109;
+    --bg-chassis: #131615;
+    --bg-panel: #1a1f1d;
+    --bg-subpanel: #121614;
+    --crt-bg: #030d06;
     --phosphor: #1aff66;
-    --phosphor-dim: rgba(26, 255, 102, 0.22);
-    --phosphor-faint: rgba(26, 255, 102, 0.08);
+    --phosphor-dim: rgba(26, 255, 102, 0.25);
     --amber: #ffb000;
-    --amber-dim: rgba(255, 176, 0, 0.35);
+    --amber-dim: rgba(255, 176, 0, 0.3);
     --danger: #ff3b30;
-    --text-main: #d8e2dc;
-    --text-muted: #7f8c85;
-    --border-dark: #0a0c0b;
-    --border-light: #2d3330;
+    --text-main: #dbe6df;
+    --text-muted: #7e8d85;
+    --border-light: #2d3531;
+    --border-dark: #090b0a;
   }
 
   * {
@@ -39,9 +38,8 @@
     overflow-x: hidden;
   }
 
-  /* Main Chassis Container */
   .chassis {
-    max-width: 1320px;
+    max-width: 1340px;
     margin: 0 auto;
     padding: 12px;
     display: flex;
@@ -49,19 +47,19 @@
     gap: 12px;
   }
 
-  /* Top Hardware Header & Mode Tabs */
+  /* TOP INSTRUMENT BAR */
   .top-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    background: linear-gradient(180deg, #222725 0%, #171b19 100%);
+    background: linear-gradient(180deg, #222825 0%, #161a18 100%);
     border: 1px solid var(--border-light);
     border-bottom: 2px solid var(--border-dark);
     border-radius: 8px;
     padding: 10px 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
   }
 
   .brand {
@@ -75,18 +73,18 @@
     height: 10px;
     border-radius: 50%;
     background: var(--phosphor);
-    box-shadow: 0 0 8px var(--phosphor), 0 0 14px var(--phosphor);
+    box-shadow: 0 0 8px var(--phosphor), 0 0 16px var(--phosphor);
   }
 
   .brand-title {
     font-weight: 800;
     font-size: 1.05rem;
     letter-spacing: 0.12em;
-    color: #e8f5ee;
+    color: #eef7f1;
   }
 
   .brand-sub {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     color: var(--text-muted);
     letter-spacing: 0.06em;
   }
@@ -98,51 +96,51 @@
   }
 
   .tab-btn {
-    background: #121514;
+    background: #101412;
     color: var(--text-muted);
     border: 1px solid var(--border-light);
     border-radius: 5px;
-    padding: 8px 14px;
+    padding: 8px 13px;
     font-family: inherit;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    box-shadow: inset 0 1px 0 rgba(255,255,255,0.05);
-  }
-
-  .tab-btn:hover {
-    color: var(--text-main);
-    border-color: #49544e;
-  }
-
-  .tab-btn.active {
-    background: #0b1f12;
-    color: var(--phosphor);
-    border-color: var(--phosphor);
-    box-shadow: 0 0 10px rgba(57, 255, 20, 0.22), inset 0 0 8px rgba(57, 255, 20, 0.15);
-  }
-
-  .source-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .hw-btn {
-    background: linear-gradient(180deg, #2b312e 0%, #1d2220 100%);
-    color: var(--text-main);
-    border: 1px solid #3c4440;
-    border-radius: 5px;
-    padding: 8px 12px;
-    font-family: inherit;
-    font-size: 0.75rem;
+    font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.05em;
     cursor: pointer;
     transition: all 0.12s ease;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+  }
+
+  .tab-btn:hover {
+    color: var(--text-main);
+    border-color: #4b5751;
+  }
+
+  .tab-btn.active {
+    background: #0a2213;
+    color: var(--phosphor);
+    border-color: var(--phosphor);
+    box-shadow: 0 0 10px rgba(26, 255, 102, 0.25), inset 0 0 8px rgba(26, 255, 102, 0.15);
+  }
+
+  .source-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hw-btn {
+    background: linear-gradient(180deg, #2a312e 0%, #1c211f 100%);
+    color: var(--text-main);
+    border: 1px solid #3c4540;
+    border-radius: 5px;
+    padding: 7px 11px;
+    font-family: inherit;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
   }
 
   .hw-btn:active {
@@ -150,29 +148,23 @@
   }
 
   .hw-btn.live-active {
-    background: linear-gradient(180deg, #133b1e 0%, #0b2412 100%);
+    background: linear-gradient(180deg, #133d20 0%, #0a2412 100%);
     color: var(--phosphor);
     border-color: var(--phosphor);
-    box-shadow: 0 0 12px rgba(57, 255, 20, 0.3);
+    box-shadow: 0 0 12px rgba(26, 255, 102, 0.3);
   }
 
   .hw-btn.amber-active {
-    background: linear-gradient(180deg, #3d2c08 0%, #241904 100%);
+    background: linear-gradient(180deg, #3f2d08 0%, #241904 100%);
     color: var(--amber);
     border-color: var(--amber);
     box-shadow: 0 0 10px rgba(255, 176, 0, 0.25);
   }
 
-  .hw-btn.danger-active {
-    background: linear-gradient(180deg, #421412 0%, #260a09 100%);
-    color: #ff6b63;
-    border-color: var(--danger);
-  }
-
-  /* Main Workspace Grid */
+  /* MAIN WORKSPACE */
   .workspace {
     display: grid;
-    grid-template-columns: 1fr 340px;
+    grid-template-columns: 1fr 345px;
     gap: 12px;
   }
 
@@ -182,14 +174,14 @@
     }
   }
 
-  /* CRT Bezel & Screen */
+  /* CRT DISPLAY BEZEL */
   .crt-bezel {
-    background: linear-gradient(145deg, #181c1a 0%, #0c0e0d 100%);
-    border: 2px solid #2a302d;
+    background: linear-gradient(145deg, #181c1a 0%, #0b0e0c 100%);
+    border: 2px solid #2b322e;
     border-radius: 14px;
     padding: 14px;
     box-shadow:
-      inset 0 2px 10px rgba(0, 0, 0, 0.9),
+      inset 0 2px 12px rgba(0, 0, 0, 0.92),
       0 8px 24px rgba(0, 0, 0, 0.6);
     display: flex;
     flex-direction: column;
@@ -199,14 +191,14 @@
   .crt-screen-wrap {
     position: relative;
     width: 100%;
-    height: 500px;
+    height: 510px;
     background-color: var(--crt-bg);
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 3px solid #060907;
+    border: 3px solid #050806;
     box-shadow:
-      inset 0 0 45px rgba(0, 0, 0, 0.95),
-      inset 0 0 12px rgba(26, 255, 102, 0.14);
+      inset 0 0 48px rgba(0, 0, 0, 0.96),
+      inset 0 0 14px rgba(26, 255, 102, 0.14);
   }
 
   @media (max-width: 600px) {
@@ -221,19 +213,17 @@
     height: 100%;
   }
 
-  /* CRT Scanline & Vignette Overlay */
   .crt-overlay {
     pointer-events: none;
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.34) 50%),
-      radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.68) 100%);
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.32) 50%),
+      radial-gradient(circle at center, transparent 58%, rgba(0, 0, 0, 0.66) 100%);
     background-size: 100% 3px, 100% 100%;
     z-index: 2;
   }
 
-  /* On-Screen Telemetry HUD */
   .crt-hud-top, .crt-hud-bottom {
     pointer-events: none;
     position: absolute;
@@ -242,19 +232,21 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-size: 0.72rem;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.71rem;
     color: var(--phosphor);
-    text-shadow: 0 0 6px rgba(57, 255, 20, 0.65);
+    text-shadow: 0 0 6px rgba(26, 255, 102, 0.65);
     z-index: 3;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
   }
 
   .crt-hud-top { top: 10px; }
   .crt-hud-bottom { bottom: 10px; }
 
   .hud-badge {
-    background: rgba(3, 15, 8, 0.72);
-    border: 1px solid rgba(57, 255, 20, 0.35);
+    background: rgba(3, 13, 6, 0.78);
+    border: 1px solid rgba(26, 255, 102, 0.35);
     padding: 2px 7px;
     border-radius: 4px;
   }
@@ -265,11 +257,12 @@
     text-shadow: 0 0 6px rgba(255, 176, 0, 0.6);
   }
 
-  /* Status Message Toast inside Bezel */
   .status-strip {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
     font-size: 0.72rem;
     color: var(--text-muted);
     padding: 2px 6px;
@@ -279,7 +272,7 @@
     color: var(--phosphor);
   }
 
-  /* Control Deck Panel */
+  /* CONTROL DECK */
   .control-deck {
     background: var(--bg-panel);
     border: 1px solid var(--border-light);
@@ -288,12 +281,12 @@
     display: flex;
     flex-direction: column;
     gap: 12px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
   }
 
   .panel-section {
-    background: #141816;
-    border: 1px solid #262c29;
+    background: var(--bg-subpanel);
+    border: 1px solid #262d2a;
     border-radius: 7px;
     padding: 10px;
     display: flex;
@@ -302,76 +295,17 @@
   }
 
   .section-title {
-    font-size: 0.72rem;
+    font-size: 0.71rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #96a69d;
-    border-bottom: 1px solid #242a27;
+    letter-spacing: 0.09em;
+    color: #97a89f;
+    border-bottom: 1px solid #232926;
     padding-bottom: 5px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
 
-  /* Rotary Knob & Slider Controls */
-  .knob-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .knob-unit {
-    background: #191e1c;
-    border: 1px solid #282f2c;
-    border-radius: 6px;
-    padding: 8px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .knob-label {
-    font-size: 0.68rem;
-    color: var(--text-muted);
-    letter-spacing: 0.06em;
-    text-align: center;
-  }
-
-  .knob-dial {
-    width: 46px;
-    height: 46px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #3a423e, #121514 75%);
-    border: 2px solid #090b0a;
-    box-shadow:
-      0 3px 6px rgba(0,0,0,0.65),
-      inset 0 1px 2px rgba(255,255,255,0.15);
-    position: relative;
-    cursor: ns-resize;
-    touch-action: none;
-  }
-
-  .knob-pointer {
-    position: absolute;
-    top: 4px;
-    left: 50%;
-    width: 3px;
-    height: 14px;
-    background: var(--phosphor);
-    border-radius: 2px;
-    transform-origin: 50% 19px;
-    transform: translateX(-50%) rotate(0deg);
-    box-shadow: 0 0 6px var(--phosphor);
-  }
-
-  .knob-val {
-    font-size: 0.72rem;
-    color: var(--phosphor);
-    font-weight: 700;
-  }
-
-  /* Tactile Sliders for Fine Control */
   .slider-row {
     display: flex;
     flex-direction: column;
@@ -395,8 +329,8 @@
     appearance: none;
     width: 100%;
     height: 6px;
-    background: #0c0f0e;
-    border: 1px solid #2a312e;
+    background: #0b0e0d;
+    border: 1px solid #2a322e;
     border-radius: 3px;
     outline: none;
   }
@@ -407,13 +341,12 @@
     width: 14px;
     height: 16px;
     border-radius: 3px;
-    background: linear-gradient(180deg, #4b5751, #272e2b);
+    background: linear-gradient(180deg, #4b5851, #262d2a);
     border: 1px solid var(--phosphor);
     cursor: pointer;
-    box-shadow: 0 0 6px rgba(57, 255, 20, 0.4);
+    box-shadow: 0 0 6px rgba(26, 255, 102, 0.4);
   }
 
-  /* Pill Selector Group */
   .pill-group {
     display: flex;
     flex-wrap: wrap;
@@ -422,81 +355,56 @@
 
   .pill-btn {
     flex: 1;
-    min-width: 52px;
-    background: #101412;
+    min-width: 50px;
+    background: #0e1210;
     color: var(--text-muted);
-    border: 1px solid #29302d;
+    border: 1px solid #28302c;
     border-radius: 4px;
-    padding: 5px 6px;
+    padding: 6px 5px;
     font-family: inherit;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     font-weight: 700;
     cursor: pointer;
     text-align: center;
   }
 
   .pill-btn.active {
-    background: #0d2616;
+    background: #0c2616;
     color: var(--phosphor);
     border-color: var(--phosphor);
   }
 
-  /* Action Button Grid */
   .btn-grid-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 6px;
   }
 
-  /* Memory Slots (localStorage) */
-  .slot-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .slot-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    background: #101412;
-    border: 1px solid #242a27;
-    border-radius: 4px;
-    padding: 5px 8px;
-    font-size: 0.68rem;
-  }
-
-  .slot-info {
-    color: var(--text-muted);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .slot-info.filled {
-    color: var(--amber);
-  }
-
-  .slot-actions {
-    display: flex;
-    gap: 4px;
-  }
-
   .mini-btn {
-    background: #1e2421;
+    background: #1c221f;
     color: var(--text-main);
-    border: 1px solid #353d39;
-    border-radius: 3px;
-    padding: 3px 6px;
+    border: 1px solid #353e3a;
+    border-radius: 4px;
+    padding: 4px 8px;
     font-family: inherit;
-    font-size: 0.65rem;
+    font-size: 0.67rem;
+    font-weight: 700;
     cursor: pointer;
   }
 
   .mini-btn:hover {
     border-color: var(--phosphor);
     color: var(--phosphor);
+  }
+
+  .info-note {
+    font-size: 0.67rem;
+    color: var(--text-muted);
+    line-height: 1.45;
+    background: #0c100e;
+    border: 1px solid #202724;
+    border-radius: 5px;
+    padding: 7px 8px;
   }
 
   .hidden {
@@ -513,18 +421,19 @@
       <div class="power-led" id="powerLed"></div>
       <div>
         <div class="brand-title">ECHO-SCOPE 2400</div>
-        <div class="brand-sub">CRT OSCILLOSCOPE &amp; ULTRASONIC SONAR</div>
+        <div class="brand-sub">CRT OSCILLOSCOPE &amp; ACOUSTIC SONAR</div>
       </div>
     </div>
 
     <nav class="mode-tabs" role="tablist">
-      <button class="tab-btn active" data-mode="scope">1. OSCILLOSCOPE</button>
+      <button class="tab-btn active" data-mode="scope">1. OSCILLOSCOPE + FFT</button>
       <button class="tab-btn" data-mode="xy">2. X-Y LISSAJOUS</button>
       <button class="tab-btn" data-mode="sonar">3. ACOUSTIC SONAR</button>
     </nav>
 
     <div class="source-controls">
-      <button class="hw-btn" id="btnLiveMic">LIVE MIC / LINE IN</button>
+      <button class="hw-btn" id="btnSourceToggle">SOURCE: DEMO SYNTH</button>
+      <button class="hw-btn" id="btnMonitorAudio">MONITOR AUDIO: OFF</button>
       <button class="hw-btn" id="btnFreeze" title="Shortcut: Spacebar">FREEZE [SPACE]</button>
     </div>
   </header>
@@ -539,113 +448,96 @@
 
         <div class="crt-hud-top">
           <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <span class="hud-badge" id="hudSource">SRC: SYNTH DEMO</span>
-            <span class="hud-badge" id="hudMode">MODE: TIME-DOMAIN</span>
-            <span class="hud-badge amber hidden" id="hudRef">REF OVERLAY: ON</span>
+            <span class="hud-badge" id="hudSource">SRC: DEMO SYNTH</span>
+            <span class="hud-badge" id="hudMode">MODE 1: OSCILLOSCOPE</span>
+            <span class="hud-badge amber hidden" id="hudGhost">GHOST REF: ON</span>
           </div>
-          <span class="hud-badge" id="hudPrimaryReadout">FREQ: 440.0 Hz | Vpp: 1.60 V</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="hud-badge" id="hudPrimaryReadout">FREQ: 440.0 Hz | Vpp: 1.50 V | Vrms: 0.53 V</span>
+            <span class="hud-badge" id="hudFps">60 FPS</span>
+          </div>
         </div>
 
         <div class="crt-hud-bottom">
-          <span id="hudScaleLeft">TIME: 1.00 ms/div | VOLTS: 0.50 V/div</span>
-          <span id="hudScaleRight">TRIG: RISING +0.00V [LOCKED]</span>
+          <span id="hudScaleLeft">TIME: 1.0 ms/div | VOLTS: 0.50 V/div</span>
+          <span id="hudScaleRight">TRIG: +0.00 V [LOCKED]</span>
         </div>
       </div>
 
       <div class="status-strip">
-        <span id="statusMsg">READY // Synthetic generator active. Click LIVE MIC for hardware audio.</span>
-        <span>48kHz DSP // ZERO-DEPENDENCY</span>
+        <span id="statusMsg">ONLINE // 60fps CRT render active. Toggle SOURCE: LIVE MIC for real audio.</span>
+        <span>48kHz DSP // LOCAL-FIRST // ZERO-DEPS</span>
       </div>
     </section>
 
     <!-- RIGHT CONTROL DECK -->
     <aside class="control-deck">
 
-      <!-- MODE 1 CONTROLS: OSCILLOSCOPE -->
+      <!-- MODE 1 CONTROLS: OSCILLOSCOPE + FFT -->
       <div id="controlsScope" class="panel-section">
         <div class="section-title">
-          <span>VERTICAL / HORIZONTAL</span>
-          <button class="mini-btn" id="btnToggleFFT">FFT SPECTRUM: OFF</button>
+          <span>TIMEBASE &amp; VERTICAL</span>
+          <button class="mini-btn" id="btnToggleFFT">FFT SPLIT: ON</button>
         </div>
 
-        <div class="knob-grid">
-          <div class="knob-unit">
-            <span class="knob-label">TIME / DIV</span>
-            <div class="knob-dial" id="knobTime" data-min="0.2" data-max="5.0" data-val="1.0" data-step="0.1">
-              <div class="knob-pointer"></div>
-            </div>
-            <span class="knob-val" id="valTime">1.0 ms</span>
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>TIME / DIV (HORIZONTAL)</span>
+            <span id="valTimeDiv">1.0 ms/div</span>
           </div>
+          <input type="range" id="sliderTimeDiv" min="0.1" max="10.0" step="0.1" value="1.0" />
+        </div>
 
-          <div class="knob-unit">
-            <span class="knob-label">VOLTS / DIV (GAIN)</span>
-            <div class="knob-dial" id="knobGain" data-min="0.2" data-max="4.0" data-val="1.0" data-step="0.1">
-              <div class="knob-pointer"></div>
-            </div>
-            <span class="knob-val" id="valGain">1.0x</span>
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>VOLTS / DIV (VERTICAL)</span>
+            <span id="valVoltsDiv">0.50 V/div</span>
           </div>
+          <input type="range" id="sliderVoltsDiv" min="0.1" max="2.0" step="0.05" value="0.50" />
         </div>
 
         <div class="slider-row">
           <div class="slider-header">
             <span>TRIGGER LEVEL (RISING EDGE)</span>
-            <span id="valTrig">+0.00 V</span>
+            <span id="valTrigLevel">+0.00 V</span>
           </div>
-          <input type="range" id="sliderTrig" min="-0.8" max="0.8" step="0.02" value="0" />
+          <input type="range" id="sliderTrigLevel" min="-0.8" max="0.8" step="0.02" value="0" />
         </div>
 
-        <div class="section-title" style="margin-top:4px;">
-          <span>DEMO SIGNAL GENERATOR</span>
+        <div class="section-title" style="margin-top:2px;">
+          <span>INTERNAL SYNTH GENERATOR</span>
         </div>
         <div class="pill-group" id="waveSelector">
           <button class="pill-btn active" data-wave="sine">SINE</button>
-          <button class="pill-btn" data-wave="square">SQR</button>
+          <button class="pill-btn" data-wave="square">SQUARE</button>
           <button class="pill-btn" data-wave="triangle">TRI</button>
           <button class="pill-btn" data-wave="sawtooth">SAW</button>
-          <button class="pill-btn" data-wave="noise">NOISE</button>
+          <button class="pill-btn" data-wave="noise">NOISE+TONE</button>
         </div>
 
         <div class="slider-row">
           <div class="slider-header">
-            <span>DEMO CARRIER FREQ</span>
-            <span id="valDemoFreq">440 Hz</span>
+            <span>SYNTH FREQUENCY</span>
+            <span id="valSynthFreq">440 Hz</span>
           </div>
-          <input type="range" id="sliderDemoFreq" min="20" max="20000" step="10" value="440" />
+          <input type="range" id="sliderSynthFreq" min="60" max="2000" step="5" value="440" />
         </div>
 
         <div class="btn-grid-2">
-          <button class="hw-btn" id="btnCaptureRef">CAPTURE GHOST</button>
-          <button class="hw-btn" id="btnToggleRef">GHOST: OFF</button>
+          <button class="hw-btn" id="btnCaptureGhost">CAPTURE GHOST</button>
+          <button class="hw-btn" id="btnToggleGhost">GHOST: OFF</button>
         </div>
       </div>
 
       <!-- MODE 2 CONTROLS: X-Y LISSAJOUS -->
       <div id="controlsXY" class="panel-section hidden">
         <div class="section-title">
-          <span>X-Y DUAL CHANNEL PHASE</span>
-          <span id="xySourceBadge" style="color:var(--phosphor);">DUAL OSC</span>
-        </div>
-
-        <div class="knob-grid">
-          <div class="knob-unit">
-            <span class="knob-label">X-Y SCALE</span>
-            <div class="knob-dial" id="knobXYScale" data-min="0.3" data-max="2.5" data-val="1.0" data-step="0.1">
-              <div class="knob-pointer"></div>
-            </div>
-            <span class="knob-val" id="valXYScale">1.0x</span>
-          </div>
-
-          <div class="knob-unit">
-            <span class="knob-label">PERSISTENCE</span>
-            <div class="knob-dial" id="knobPersist" data-min="0.04" data-max="0.5" data-val="0.12" data-step="0.02">
-              <div class="knob-pointer"></div>
-            </div>
-            <span class="knob-val" id="valPersist">HIGH</span>
-          </div>
+          <span>X-Y LISSAJOUS ANALYZER</span>
+          <span id="xyModeBadge" style="color:var(--phosphor);">DUAL HARMONIC</span>
         </div>
 
         <div class="section-title" style="margin-top:2px;">
-          <span>HARMONIC RATIO (X : Y)</span>
+          <span>FREQUENCY RATIO (X : Y)</span>
         </div>
         <div class="pill-group" id="xyRatioSelector">
           <button class="pill-btn" data-ratio="0">1:1</button>
@@ -657,10 +549,22 @@
 
         <div class="slider-row">
           <div class="slider-header">
-            <span>PHASE SHIFT / DRIFT</span>
+            <span>PHASE SHIFT (0 = AUTO DRIFT)</span>
             <span id="valXYPhase">AUTO DRIFT</span>
           </div>
           <input type="range" id="sliderXYPhase" min="0" max="360" step="5" value="0" />
+        </div>
+
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>PHOSPHOR PERSISTENCE</span>
+            <span id="valXYPersist">HIGH</span>
+          </div>
+          <input type="range" id="sliderXYPersist" min="0.04" max="0.45" step="0.02" value="0.12" />
+        </div>
+
+        <div class="info-note">
+          In <strong>DEMO SYNTH</strong> mode, dual harmonic oscillators render rotating 3D-like Lissajous knots. In <strong>LIVE MIC</strong> mode, a 90° quadrature buffer maps voice &amp; whistling into geometric loops.
         </div>
       </div>
 
@@ -668,54 +572,53 @@
       <div id="controlsSonar" class="panel-section hidden">
         <div class="section-title">
           <span>ACOUSTIC ECHO RADAR</span>
-          <span id="sonarEngineBadge" style="color:var(--amber);">STANDBY</span>
+          <span id="sonarStateBadge" style="color:var(--amber);">SIMULATED TARGET</span>
         </div>
 
         <div class="section-title" style="margin-top:2px;">
-          <span>CHIRP BAND (HARDWARE TUNING)</span>
+          <span>CHIRP BAND SELECTOR</span>
         </div>
         <div class="pill-group" id="sonarBandSelector">
-          <button class="pill-btn active" data-band="audible">AUDIBLE (10-14kHz)</button>
-          <button class="pill-btn" data-band="ultrasonic">ULTRASONIC (17-20kHz)</button>
+          <button class="pill-btn active" data-band="audible">AUDIBLE 10-14kHz</button>
+          <button class="pill-btn" data-band="ultrasonic">ULTRASONIC 17-20kHz</button>
         </div>
 
         <div class="slider-row">
           <div class="slider-header">
-            <span>ECHO SENSITIVITY (GAIN)</span>
-            <span id="valSonarGain">4.0x</span>
+            <span>ECHO RECEIVER GAIN</span>
+            <span id="valSonarGain">4.5x</span>
           </div>
-          <input type="range" id="sliderSonarGain" min="0.5" max="12.0" step="0.25" value="4.0" />
+          <input type="range" id="sliderSonarGain" min="1.0" max="12.0" step="0.5" value="4.5" />
         </div>
 
         <div class="slider-row">
           <div class="slider-header">
-            <span>MAX RANGE</span>
+            <span>DETECTION RANGE</span>
             <span id="valSonarRange">2.50 m</span>
           </div>
           <input type="range" id="sliderSonarRange" min="1.0" max="2.5" step="0.25" value="2.5" />
         </div>
 
         <div class="btn-grid-2">
+          <button class="hw-btn live-active" id="btnAutoSubtract">AUTO-SUBTRACT ROOM: ON</button>
           <button class="hw-btn" id="btnCalibrateSonar">CALIBRATE BASELINE</button>
-          <button class="hw-btn live-active" id="btnAutoSubtract">AUTO-SUBTRACT: ON</button>
         </div>
 
-        <button class="hw-btn" id="btnTestChirp" style="width:100%;">TEST PING PULSE</button>
+        <button class="hw-btn" id="btnEngageLiveSonar" style="width:100%;">ACTIVATE LIVE MIC + CHIRP</button>
 
-        <div style="font-size:0.66rem; color:var(--text-muted); line-height:1.4;">
-          <strong>10-14kHz High Sensitivity</strong> passes cleanly through standard laptop/phone speakers &amp; mics. Wave your hand 0.1m–2.0m in front of the device.
+        <div class="info-note">
+          <strong>AUDIBLE 10-14kHz</strong> avoids laptop/phone hardware high-frequency cutoff filters. Wave your hand <strong>0.1m–2.0m</strong> in front of your speakers/mic.
         </div>
       </div>
 
-      <!-- STORAGE & EXPORT SECTION (ALL MODES) -->
+      <!-- UTILITY EXPORT PANEL -->
       <div class="panel-section">
         <div class="section-title">
-          <span>LOCAL MEMORY &amp; EXPORT</span>
+          <span>DATA CAPTURE &amp; STORAGE</span>
           <button class="mini-btn" id="btnExportCSV">EXPORT CSV</button>
         </div>
-
-        <div class="slot-list" id="memorySlots">
-          <!-- Populated dynamically by JS -->
+        <div class="info-note" style="padding:5px 7px;">
+          Ghost waveform persists locally in <code>localStorage</code>. Press <strong>SPACE</strong> anytime to freeze the active trace.
         </div>
       </div>
 
@@ -724,24 +627,1304 @@
 </div>
 
 <script>
-/**
- * ECHO-SCOPE 2400
- * Single-File Retro Tektronix CRT Oscilloscope & Acoustic Echo Sonar
- * Zero dependencies. Pure Web Audio API + HTML5 Canvas + localStorage.
- */
-(() => {
+document.addEventListener('DOMContentLoaded', () => {
   'use strict';
 
   // =========================================================================
-  // 1. APPLICATION STATE
+  // 1. SAFE DOM HELPER & ELEMENT REFERENCES
   // =========================================================================
+  const $ = (id) => document.getElementById(id);
+
+  const canvas = $('crtCanvas');
+  const crtWrap = $('crtWrap');
+  if (!canvas || !crtWrap) return;
+  const ctx = canvas.getContext('2d', { alpha: false });
+
+  const ui = {
+    statusMsg: $('statusMsg'),
+    btnSourceToggle: $('btnSourceToggle'),
+    btnMonitorAudio: $('btnMonitorAudio'),
+    btnFreeze: $('btnFreeze'),
+    hudSource: $('hudSource'),
+    hudMode: $('hudMode'),
+    hudGhost: $('hudGhost'),
+    hudPrimaryReadout: $('hudPrimaryReadout'),
+    hudFps: $('hudFps'),
+    hudScaleLeft: $('hudScaleLeft'),
+    hudScaleRight: $('hudScaleRight'),
+    controlsScope: $('controlsScope'),
+    controlsXY: $('controlsXY'),
+    controlsSonar: $('controlsSonar'),
+    btnToggleFFT: $('btnToggleFFT'),
+    sliderTimeDiv: $('sliderTimeDiv'),
+    valTimeDiv: $('valTimeDiv'),
+    sliderVoltsDiv: $('sliderVoltsDiv'),
+    valVoltsDiv: $('valVoltsDiv'),
+    sliderTrigLevel: $('sliderTrigLevel'),
+    valTrigLevel: $('valTrigLevel'),
+    sliderSynthFreq: $('sliderSynthFreq'),
+    valSynthFreq: $('valSynthFreq'),
+    btnCaptureGhost: $('btnCaptureGhost'),
+    btnToggleGhost: $('btnToggleGhost'),
+    xyModeBadge: $('xyModeBadge'),
+    sliderXYPhase: $('sliderXYPhase'),
+    valXYPhase: $('valXYPhase'),
+    sliderXYPersist: $('sliderXYPersist'),
+    valXYPersist: $('valXYPersist'),
+    sonarStateBadge: $('sonarStateBadge'),
+    sliderSonarGain: $('sliderSonarGain'),
+    valSonarGain: $('valSonarGain'),
+    sliderSonarRange: $('sliderSonarRange'),
+    valSonarRange: $('valSonarRange'),
+    btnAutoSubtract: $('btnAutoSubtract'),
+    btnCalibrateSonar: $('btnCalibrateSonar'),
+    btnEngageLiveSonar: $('btnEngageLiveSonar'),
+    btnExportCSV: $('btnExportCSV')
+  };
+
+  function setStatus(msg, isError = false) {
+    if (!ui.statusMsg) return;
+    ui.statusMsg.textContent = msg;
+    ui.statusMsg.style.color = isError ? '#ff6b63' : '#1aff66';
+  }
+
+  // =========================================================================
+  // 2. APPLICATION STATE & BUFFERS
+  // =========================================================================
+  const GHOST_STORAGE_KEY = 'echoscope2400_ghost_v1';
+
   const STATE = {
     mode: 'scope', // 'scope' | 'xy' | 'sonar'
-    frozen: false,
     useLiveMic: false,
+    monitorAudio: false,
+    frozen: false,
     sampleRate: 48000,
 
-    // Oscilloscope parameters
-    timeDivMs: 1.0,       // ms per horizontal division (10 divisions total)
-    voltsGain: 1.0,       // vertical gain multiplier
-    triggerLevel
+    // Mode 1: Oscilloscope + FFT
+    timeDivMs: 1.0,
+    voltsDiv: 0.50,
+    triggerLevel: 0.0,
+    showFFT: true,
+    synthWave: 'sine',
+    synthFreq: 440,
+    synthPhase: 0,
+    showGhost: false,
+    ghostBuffer: null,
+
+    // Mode 2: X-Y Lissajous
+    xyRatioIdx: 2,
+    xyPhaseDeg: 0,
+    xyPersistence: 0.12,
+    hasStereoMic: false,
+
+    // Mode 3: Acoustic Sonar
+    sonarBand: 'audible', // 'audible' (10-14kHz) | 'ultrasonic' (17-20kHz)
+    sonarGain: 4.5,
+    sonarMaxMeters: 2.5,
+    sonarAutoSubtract: true,
+    sonarBaseline: null,
+    sonarMovingAvg: new Float32Array(256),
+    sonarProfile: new Float32Array(256),
+    sonarWaterfall: [],
+    lastChirpTime: 0,
+    simTargetPhase: 0,
+    peakTargetMeters: 0,
+    peakTargetStrength: 0,
+
+    // Active Signal Buffers
+    timeBuf: new Float32Array(4096),
+    rightBuf: new Float32Array(4096),
+    freqBuf: new Uint8Array(2048),
+    measuredFreq: 440.0,
+    measuredVpp: 1.50,
+    measuredVrms: 0.53,
+    triggerLocked: true
+  };
+
+  const XY_RATIOS = [
+    { label: '1:1', a: 1, b: 1 },
+    { label: '1:2', a: 1, b: 2 },
+    { label: '2:3', a: 2, b: 3 },
+    { label: '3:4', a: 3, b: 4 },
+    { label: '3:5', a: 3, b: 5 }
+  ];
+
+  // Restore saved Ghost waveform from localStorage if available
+  try {
+    const savedGhost = localStorage.getItem(GHOST_STORAGE_KEY);
+    if (savedGhost) {
+      const parsed = JSON.parse(savedGhost);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        STATE.ghostBuffer = new Float32Array(parsed);
+      }
+    }
+  } catch (_) {}
+
+  // =========================================================================
+  // 3. CANVAS RESIZE HANDLING
+  // =========================================================================
+  let cw = 800;
+  let ch = 510;
+
+  function resizeCanvas() {
+    const rect = crtWrap.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = Math.max(300, Math.floor(rect.width));
+    ch = Math.max(240, Math.floor(rect.height));
+    canvas.width = Math.floor(cw * dpr);
+    canvas.height = Math.floor(ch * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#030d06';
+    ctx.fillRect(0, 0, cw, ch);
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  // =========================================================================
+  // 4. WEB AUDIO ENGINE (OPTIONAL LIVE MIC, MONITOR SYNTH & SONAR CHIRP)
+  // =========================================================================
+  let audioCtx = null;
+  let micStream = null;
+  let micSource = null;
+  let analyserL = null;
+  let analyserR = null;
+  let monitorOsc = null;
+  let monitorGain = null;
+  let activeChirpTemplate = null;
+
+  function ensureAudioContext() {
+    if (!audioCtx) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) throw new Error('Web Audio API not supported in this browser.');
+      audioCtx = new AudioCtx({ sampleRate: 48000 });
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+    STATE.sampleRate = audioCtx.sampleRate || 48000;
+    return audioCtx;
+  }
+
+  function updateMonitorSynth() {
+    if (!STATE.monitorAudio || STATE.useLiveMic || STATE.mode === 'sonar') {
+      if (monitorOsc) {
+        try { monitorOsc.stop(); monitorOsc.disconnect(); } catch (_) {}
+        monitorOsc = null;
+      }
+      return;
+    }
+    try {
+      const ac = ensureAudioContext();
+      if (!monitorOsc) {
+        monitorOsc = ac.createOscillator();
+        monitorGain = ac.createGain();
+        monitorGain.gain.value = 0.12; // Safe comfortable monitoring level
+        monitorOsc.connect(monitorGain);
+        monitorGain.connect(ac.destination);
+        monitorOsc.start();
+      }
+      const waveMap = {
+        sine: 'sine',
+        square: 'square',
+        triangle: 'triangle',
+        sawtooth: 'sawtooth',
+        noise: 'sawtooth'
+      };
+      monitorOsc.type = waveMap[STATE.synthWave] || 'sine';
+      monitorOsc.frequency.setTargetAtTime(STATE.synthFreq, ac.currentTime, 0.015);
+    } catch (e) {
+      setStatus(`AUDIO MONITOR ERROR: ${e.message}`, true);
+    }
+  }
+
+  async function enableLiveMic() {
+    try {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error('Microphone API unavailable (requires HTTPS or localhost).');
+      }
+      const ac = ensureAudioContext();
+      if (ac.state === 'suspended') await ac.resume();
+
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: false,
+          noiseSuppression: false,
+          autoGainControl: false
+        },
+        video: false
+      });
+
+      const track = micStream.getAudioTracks()[0];
+      const settings = track && track.getSettings ? track.getSettings() : {};
+      STATE.hasStereoMic = (settings.channelCount || 1) >= 2;
+
+      micSource = ac.createMediaStreamSource(micStream);
+      analyserL = ac.createAnalyser();
+      analyserL.fftSize = 4096;
+      analyserL.smoothingTimeConstant = 0.25;
+
+      analyserR = ac.createAnalyser();
+      analyserR.fftSize = 4096;
+      analyserR.smoothingTimeConstant = 0.25;
+
+      const splitter = ac.createChannelSplitter(2);
+      micSource.connect(splitter);
+      splitter.connect(analyserL, 0);
+      try {
+        splitter.connect(analyserR, 1);
+      } catch (_) {
+        splitter.connect(analyserR, 0);
+      }
+
+      STATE.useLiveMic = true;
+      updateMonitorSynth();
+
+      if (ui.btnSourceToggle) {
+        ui.btnSourceToggle.textContent = 'SOURCE: LIVE MIC';
+        ui.btnSourceToggle.classList.add('live-active');
+      }
+      if (ui.hudSource) {
+        ui.hudSource.textContent = `SRC: LIVE MIC (${Math.round(STATE.sampleRate / 1000)}kHz)`;
+      }
+      if (ui.xyModeBadge) {
+        ui.xyModeBadge.textContent = STATE.hasStereoMic ? 'STEREO L/R' : '90° QUADRATURE';
+      }
+      if (ui.sonarStateBadge) {
+        ui.sonarStateBadge.textContent = 'LIVE PINGING';
+        ui.sonarStateBadge.style.color = '#1aff66';
+      }
+      if (ui.btnEngageLiveSonar) {
+        ui.btnEngageLiveSonar.textContent = 'LIVE SONAR ACTIVE (CLICK TO STOP)';
+        ui.btnEngageLiveSonar.classList.add('live-active');
+      }
+
+      setStatus('LIVE MIC CONNECTED // Raw acoustic signal acquired.');
+    } catch (err) {
+      STATE.useLiveMic = false;
+      setStatus(`MIC UNAVAILABLE: ${err.message} (Running in Demo/Sim mode)`, true);
+    }
+  }
+
+  function disableLiveMic() {
+    if (micStream) {
+      micStream.getTracks().forEach((t) => t.stop());
+      micStream = null;
+    }
+    if (micSource) {
+      try { micSource.disconnect(); } catch (_) {}
+      micSource = null;
+    }
+    STATE.useLiveMic = false;
+    STATE.sonarBaseline = null;
+    updateMonitorSynth();
+
+    if (ui.btnSourceToggle) {
+      ui.btnSourceToggle.textContent = 'SOURCE: DEMO SYNTH';
+      ui.btnSourceToggle.classList.remove('live-active');
+    }
+    if (ui.hudSource) {
+      ui.hudSource.textContent = 'SRC: DEMO SYNTH';
+    }
+    if (ui.xyModeBadge) {
+      ui.xyModeBadge.textContent = 'DUAL HARMONIC';
+    }
+    if (ui.sonarStateBadge) {
+      ui.sonarStateBadge.textContent = 'SIMULATED TARGET';
+      ui.sonarStateBadge.style.color = '#ffb000';
+    }
+    if (ui.btnEngageLiveSonar) {
+      ui.btnEngageLiveSonar.textContent = 'ACTIVATE LIVE MIC + CHIRP';
+      ui.btnEngageLiveSonar.classList.remove('live-active');
+    }
+    setStatus('SOURCE: DEMO SYNTH // Internal mathematical generator active.');
+  }
+
+  // =========================================================================
+  // 5. ACOUSTIC SONAR CHIRP EMITTER & MATCHED-FILTER DSP
+  // =========================================================================
+  function getSonarBand() {
+    return STATE.sonarBand === 'ultrasonic'
+      ? { fStart: 17000, fEnd: 20000, label: '17-20kHz' }
+      : { fStart: 10000, fEnd: 14000, label: '10-14kHz' };
+  }
+
+  function emitSonarChirp() {
+    try {
+      const ac = ensureAudioContext();
+      const sr = ac.sampleRate;
+      const { fStart, fEnd } = getSonarBand();
+      const durationSec = 0.015; // 15ms Linear FM chirp pulse
+      const numSamples = Math.floor(sr * durationSec);
+      const buffer = ac.createBuffer(1, numSamples, sr);
+      const data = buffer.getChannelData(0);
+
+      const sweepRate = (fEnd - fStart) / durationSec;
+      for (let i = 0; i < numSamples; i++) {
+        const t = i / sr;
+        const phase = 2 * Math.PI * (fStart * t + 0.5 * sweepRate * t * t);
+        const hann = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (numSamples - 1)));
+        // Safe comfortable volume gain (0.15) when monitor audio is off, 0.35 when live sonar is engaged
+        const outGain = STATE.useLiveMic ? 0.35 : 0.15;
+        data[i] = Math.sin(phase) * hann * outGain;
+      }
+
+      activeChirpTemplate = data;
+      const src = ac.createBufferSource();
+      src.buffer = buffer;
+      src.connect(ac.destination);
+      src.start();
+    } catch (_) {}
+  }
+
+  function processLiveSonarFrame() {
+    if (!analyserL || !activeChirpTemplate) return;
+
+    analyserL.getFloatTimeDomainData(STATE.timeBuf);
+    const rx = STATE.timeBuf;
+    const tpl = activeChirpTemplate;
+    const tplLen = tpl.length;
+    const sr = STATE.sampleRate;
+    const speedOfSound = 343.0;
+
+    // 2nd-order high-pass filter to reject speech, fans, and low-frequency room rumble
+    const hp = new Float32Array(rx.length);
+    for (let i = 2; i < rx.length; i++) {
+      hp[i] = rx[i] - 1.75 * rx[i - 1] + 0.78 * rx[i - 2];
+    }
+
+    // Matched-filter cross-correlation across the captured 4096-sample (~85ms) window
+    const maxLag = hp.length - tplLen;
+    const corr = new Float32Array(maxLag);
+    let directPeakIdx = 0;
+    let directPeakVal = 0;
+
+    for (let lag = 0; lag < maxLag; lag++) {
+      let sum = 0;
+      for (let k = 0; k < tplLen; k += 2) {
+        sum += hp[lag + k] * tpl[k];
+      }
+      const mag = Math.abs(sum);
+      corr[lag] = mag;
+      // Locate strongest direct speaker-to-mic acoustic coupling peak as 0.0m reference
+      if (lag < maxLag - 400 && mag > directPeakVal) {
+        directPeakVal = mag;
+        directPeakIdx = lag;
+      }
+    }
+
+    const bins = STATE.sonarProfile.length;
+    const rawProfile = new Float32Array(bins);
+    const norm = directPeakVal > 0.0005 ? 1.0 / (directPeakVal * 0.32) : 1.0;
+
+    for (let b = 0; b < bins; b++) {
+      const distMeters = (b / bins) * STATE.sonarMaxMeters;
+      const sampleOffset = directPeakIdx + Math.floor(((distMeters * 2) / speedOfSound) * sr);
+      if (sampleOffset >= corr.length) break;
+
+      const c0 = corr[Math.max(0, sampleOffset - 1)];
+      const c1 = corr[sampleOffset];
+      const c2 = corr[Math.min(corr.length - 1, sampleOffset + 1)];
+      const env = Math.max(c0, c1, c2);
+
+      // Inverse-square distance compensation
+      const rangeGain = 1.0 + Math.pow(distMeters, 1.3) * 3.0;
+      rawProfile[b] = env * norm * rangeGain * (STATE.sonarGain * 0.25);
+    }
+
+    for (let b = 0; b < bins; b++) {
+      const dist = (b / bins) * STATE.sonarMaxMeters;
+      let val = rawProfile[b];
+
+      // Blank immediate direct speaker ringdown (< 9cm)
+      if (dist < 0.09) val = 0;
+      else if (dist < 0.16) val *= (dist - 0.09) / 0.07;
+
+      // Update slow temporal moving average for MTI clutter filter
+      STATE.sonarMovingAvg[b] = STATE.sonarMovingAvg[b] * 0.91 + val * 0.09;
+
+      if (STATE.sonarBaseline) {
+        val = Math.max(0, val - STATE.sonarBaseline[b] * 1.1);
+      }
+      if (STATE.sonarAutoSubtract) {
+        val = Math.max(0, val - STATE.sonarMovingAvg[b] * 0.95) * 1.5;
+      }
+
+      const clamped = Math.min(1.0, val);
+      STATE.sonarProfile[b] = STATE.sonarProfile[b] * 0.35 + clamped * 0.65;
+    }
+  }
+
+  function updateSimulatedSonar(dt) {
+    STATE.simTargetPhase += dt * 1.35;
+    const bins = STATE.sonarProfile.length;
+    const handMeters = 0.95 + Math.sin(STATE.simTargetPhase) * 0.60;
+    const backWallMeters = 2.10;
+
+    for (let b = 0; b < bins; b++) {
+      const d = (b / bins) * STATE.sonarMaxMeters;
+      const targetEcho = Math.exp(-Math.pow((d - handMeters) / 0.08, 2)) * 0.92;
+      const wallEcho = Math.exp(-Math.pow((d - backWallMeters) / 0.11, 2)) * (STATE.sonarAutoSubtract ? 0.15 : 0.45);
+      const floorNoise = Math.random() * 0.025;
+      let val = (targetEcho + wallEcho + floorNoise) * (STATE.sonarGain / 4.5);
+
+      if (STATE.sonarBaseline) {
+        val = Math.max(0, val - STATE.sonarBaseline[b]);
+      }
+      STATE.sonarProfile[b] = Math.min(1.0, val);
+    }
+  }
+
+  // =========================================================================
+  // 6. SYNTHETIC SIGNAL GENERATOR & TRIGGER DSP (ZERO DEPENDENCY)
+  // =========================================================================
+  function generateSyntheticSignal(dt) {
+    const N = STATE.timeBuf.length;
+    const sr = STATE.sampleRate;
+    const freq = STATE.synthFreq;
+    const phaseStep = (2 * Math.PI * freq) / sr;
+
+    STATE.synthPhase = (STATE.synthPhase + dt * 2 * Math.PI * 1.2) % (2 * Math.PI);
+
+    const ratio = XY_RATIOS[STATE.xyRatioIdx];
+    const xyPhase = STATE.xyPhaseDeg === 0
+      ? performance.now() * 0.0014
+      : (STATE.xyPhaseDeg * Math.PI) / 180;
+
+    for (let i = 0; i < N; i++) {
+      const p = STATE.synthPhase + i * phaseStep;
+      let s = 0;
+
+      switch (STATE.synthWave) {
+        case 'sine':
+          s = Math.sin(p) * 0.75;
+          break;
+        case 'square':
+          s = Math.sin(p) >= 0 ? 0.72 : -0.72;
+          break;
+        case 'triangle':
+          s = (2 / Math.PI) * Math.asin(Math.sin(p)) * 0.76;
+          break;
+        case 'sawtooth':
+          s = (2 * ((p / (2 * Math.PI)) % 1) - 1) * 0.72;
+          break;
+        case 'noise':
+          s = Math.sin(p) * 0.55 + (Math.random() * 2 - 1) * 0.25;
+          break;
+      }
+
+      if (STATE.mode === 'xy') {
+        const theta = (i / N) * Math.PI * 6;
+        STATE.timeBuf[i] = Math.sin(theta * ratio.a + xyPhase) * 0.78;
+        STATE.rightBuf[i] = Math.sin(theta * ratio.b) * 0.78;
+      } else {
+        STATE.timeBuf[i] = s;
+        STATE.rightBuf[i] = Math.cos(p) * 0.75;
+      }
+    }
+
+    // Synthetic FFT spectrum bins
+    const bins = STATE.freqBuf.length;
+    const nyquist = sr / 2;
+    for (let k = 0; k < bins; k++) {
+      const binFreq = (k / bins) * nyquist;
+      let mag = 10 + Math.random() * 8;
+      const diff1 = Math.abs(binFreq - freq);
+      if (diff1 < 55) mag += (1 - diff1 / 55) * 215;
+
+      if (STATE.synthWave !== 'sine') {
+        for (let h = 2; h <= 7; h++) {
+          const diffH = Math.abs(binFreq - freq * h);
+          if (diffH < 55) mag += ((1 - diffH / 55) * 145) / h;
+        }
+      }
+      if (STATE.synthWave === 'noise') {
+        mag += 35 + Math.random() * 35;
+      }
+      STATE.freqBuf[k] = Math.min(255, mag);
+    }
+  }
+
+  function acquireMicSignal() {
+    if (!analyserL) return;
+    analyserL.getFloatTimeDomainData(STATE.timeBuf);
+    analyserL.getByteFrequencyData(STATE.freqBuf);
+
+    if (STATE.hasStereoMic && analyserR) {
+      analyserR.getFloatTimeDomainData(STATE.rightBuf);
+    } else {
+      // 90-degree quadrature delay buffer for mono microphones
+      const delaySamples = Math.max(8, Math.round(STATE.sampleRate / (4 * Math.max(120, STATE.measuredFreq || 440))));
+      for (let i = 0; i < STATE.timeBuf.length; i++) {
+        STATE.rightBuf[i] = i >= delaySamples ? STATE.timeBuf[i - delaySamples] : 0;
+      }
+    }
+  }
+
+  function findRisingEdgeTrigger(buf, trigLevel, scaleFactor) {
+    const limit = Math.floor(buf.length * 0.5);
+    const hyst = 0.015;
+    for (let i = 1; i < limit; i++) {
+      const prev = buf[i - 1] * scaleFactor;
+      const curr = buf[i] * scaleFactor;
+      if (prev < trigLevel - hyst && curr >= trigLevel) {
+        STATE.triggerLocked = true;
+        return i;
+      }
+    }
+    STATE.triggerLocked = false;
+    return 0;
+  }
+
+  function computeSignalMetrics(buf) {
+    let min = Infinity;
+    let max = -Infinity;
+    let sumSq = 0;
+    let crossings = 0;
+    let firstCross = -1;
+    let lastCross = -1;
+
+    const len = 2048;
+    for (let i = 1; i < len; i++) {
+      const v = buf[i];
+      if (v < min) min = v;
+      if (v > max) max = v;
+      sumSq += v * v;
+
+      if (buf[i - 1] < 0 && buf[i] >= 0) {
+        if (firstCross === -1) firstCross = i;
+        lastCross = i;
+        crossings++;
+      }
+    }
+
+    STATE.measuredVpp = Math.max(0, max - min);
+    STATE.measuredVrms = Math.sqrt(sumSq / len);
+    if (crossings >= 2 && lastCross > firstCross) {
+      const periodSamples = (lastCross - firstCross) / (crossings - 1);
+      STATE.measuredFreq = STATE.sampleRate / periodSamples;
+    } else {
+      STATE.measuredFreq = 0;
+    }
+  }
+
+  // =========================================================================
+  // 7. CRT RENDERERS (MODE 1, MODE 2, MODE 3)
+  // =========================================================================
+  function drawGraticule(x, y, w, h, cols = 10, rows = 8) {
+    ctx.save();
+    ctx.strokeStyle = '#0c2b16';
+    ctx.lineWidth = 1;
+
+    const dx = w / cols;
+    const dy = h / rows;
+
+    ctx.beginPath();
+    for (let c = 0; c <= cols; c++) {
+      const gx = Math.round(x + c * dx) + 0.5;
+      ctx.moveTo(gx, y);
+      ctx.lineTo(gx, y + h);
+    }
+    for (let r = 0; r <= rows; r++) {
+      const gy = Math.round(y + r * dy) + 0.5;
+      ctx.moveTo(x, gy);
+      ctx.lineTo(x + w, gy);
+    }
+    ctx.stroke();
+
+    // Center crosshairs with sub-ticks
+    const cx = Math.round(x + w / 2) + 0.5;
+    const cy = Math.round(y + h / 2) + 0.5;
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.32)';
+    ctx.beginPath();
+    ctx.moveTo(cx, y);
+    ctx.lineTo(cx, y + h);
+    ctx.moveTo(x, cy);
+    ctx.lineTo(x + w, cy);
+
+    const subX = dx / 5;
+    const subY = dy / 5;
+    for (let sx = x; sx <= x + w; sx += subX) {
+      ctx.moveTo(sx, cy - 3);
+      ctx.lineTo(sx, cy + 3);
+    }
+    for (let sy = y; sy <= y + h; sy += subY) {
+      ctx.moveTo(cx - 3, sy);
+      ctx.lineTo(cx + 3, sy);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  function renderOscilloscope() {
+    // Phosphor persistence fade
+    ctx.fillStyle = 'rgba(3, 13, 6, 0.45)';
+    ctx.fillRect(0, 0, cw, ch);
+
+    const padX = 16;
+    const topY = 34;
+    const bottomMargin = 24;
+    const totalH = ch - topY - bottomMargin;
+
+    const scopeH = STATE.showFFT ? Math.floor(totalH * 0.68) : totalH;
+    const fftY = topY + scopeH + 8;
+    const fftH = totalH - scopeH - 8;
+    const plotW = cw - padX * 2;
+    const midY = topY + scopeH / 2;
+
+    drawGraticule(padX, topY, plotW, scopeH, 10, 8);
+
+    // Vertical scale factor relative to 0.50 V/div baseline
+    const scaleFactor = 0.50 / STATE.voltsDiv;
+
+    // Trigger level horizontal dashed indicator
+    const trigY = midY - (STATE.triggerLevel * scaleFactor * (scopeH * 0.42));
+    if (trigY >= topY && trigY <= topY + scopeH) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 176, 0, 0.48)';
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padX, trigY);
+      ctx.lineTo(padX + plotW, trigY);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Window samples based on TIME/DIV (10 horizontal divisions)
+    const totalWindowMs = STATE.timeDivMs * 10;
+    const samplesToShow = Math.min(
+      STATE.timeBuf.length - 1,
+      Math.max(32, Math.floor((totalWindowMs / 1000) * STATE.sampleRate))
+    );
+
+    // Amber Ghost Reference Trace
+    if (STATE.showGhost && STATE.ghostBuffer) {
+      ctx.save();
+      ctx.strokeStyle = '#ffb000';
+      ctx.shadowColor = '#ffb000';
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      const refLen = Math.min(samplesToShow, STATE.ghostBuffer.length);
+      for (let i = 0; i < refLen; i++) {
+        const px = padX + (i / Math.max(1, refLen - 1)) * plotW;
+        const py = midY - STATE.ghostBuffer[i] * scaleFactor * (scopeH * 0.42);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Main Glowing Phosphor Trace
+    const trigOffset = findRisingEdgeTrigger(STATE.timeBuf, STATE.triggerLevel, scaleFactor);
+    const avail = Math.min(samplesToShow, STATE.timeBuf.length - trigOffset);
+
+    ctx.save();
+    ctx.strokeStyle = '#1aff66';
+    ctx.shadowColor = '#1aff66';
+    ctx.shadowBlur = 10;
+    ctx.lineWidth = 2.1;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+
+    for (let i = 0; i < avail; i++) {
+      const v = STATE.timeBuf[trigOffset + i] * scaleFactor;
+      const clamped = Math.max(-1.15, Math.min(1.15, v));
+      const px = padX + (i / Math.max(1, avail - 1)) * plotW;
+      const py = midY - clamped * (scopeH * 0.42);
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    // Hot white-green inner beam core
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#c8ffbe';
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+    ctx.restore();
+
+    // Bottom Split FFT Spectrum Analyzer
+    if (STATE.showFFT && fftH > 30) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(26, 255, 102, 0.35)';
+      ctx.strokeRect(padX, fftY, plotW, fftH);
+
+      // Display 0 Hz to 6000 Hz range clearly
+      const nyquist = STATE.sampleRate / 2;
+      const maxDisplayFreq = 6000;
+      const maxBin = Math.min(STATE.freqBuf.length, Math.floor((maxDisplayFreq / nyquist) * STATE.freqBuf.length));
+      const barW = plotW / Math.max(1, maxBin);
+
+      let peakBin = 0;
+      let peakVal = 0;
+
+      ctx.fillStyle = 'rgba(26, 255, 102, 0.22)';
+      ctx.strokeStyle = '#1aff66';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+
+      for (let b = 0; b < maxBin; b++) {
+        const val = STATE.freqBuf[b];
+        if (val > peakVal && b > 1) {
+          peakVal = val;
+          peakBin = b;
+        }
+        const norm = val / 255;
+        const bh = norm * (fftH - 14);
+        const bx = padX + b * barW;
+        const by = fftY + fftH - bh;
+        ctx.fillRect(bx, by, Math.max(1, barW - 0.5), bh);
+        if (b === 0) ctx.moveTo(bx, by);
+        else ctx.lineTo(bx, by);
+      }
+      ctx.stroke();
+
+      const peakHz = Math.round((peakBin / STATE.freqBuf.length) * nyquist);
+      ctx.fillStyle = 'rgba(26, 255, 102, 0.85)';
+      ctx.font = '10px monospace';
+      ctx.fillText(`FFT SPECTRUM (0 - 6kHz) // PEAK: ${peakHz} Hz`, padX + 6, fftY + 12);
+      ctx.restore();
+    }
+
+    // Update HUD readouts
+    const freqStr = STATE.measuredFreq > 15 && STATE.measuredFreq < 22000
+      ? `${STATE.measuredFreq.toFixed(1)} Hz`
+      : '--- Hz';
+    if (ui.hudPrimaryReadout) {
+      ui.hudPrimaryReadout.textContent = `FREQ: ${freqStr} | Vpp: ${STATE.measuredVpp.toFixed(2)} V | Vrms: ${STATE.measuredVrms.toFixed(2)} V`;
+    }
+    if (ui.hudScaleLeft) {
+      ui.hudScaleLeft.textContent = `TIME: ${STATE.timeDivMs.toFixed(1)} ms/div | VOLTS: ${STATE.voltsDiv.toFixed(2)} V/div`;
+    }
+    if (ui.hudScaleRight) {
+      const sign = STATE.triggerLevel >= 0 ? '+' : '';
+      ui.hudScaleRight.textContent = `TRIG: ${sign}${STATE.triggerLevel.toFixed(2)} V [${STATE.triggerLocked ? 'LOCKED' : 'AUTO'}]`;
+    }
+  }
+
+  function renderXYLissajous() {
+    ctx.fillStyle = `rgba(3, 13, 6, ${STATE.xyPersistence})`;
+    ctx.fillRect(0, 0, cw, ch);
+
+    const padX = 16;
+    const padY = 34;
+    const plotW = cw - padX * 2;
+    const plotH = ch - padY - 24;
+    const cx = padX + plotW / 2;
+    const cy = padY + plotH / 2;
+    const radius = Math.min(plotW, plotH) * 0.44;
+    const scaleFactor = 0.50 / STATE.voltsDiv;
+
+    drawGraticule(padX, padY, plotW, plotH, 10, 8);
+
+    const N = Math.min(1200, STATE.timeBuf.length);
+    ctx.save();
+    ctx.strokeStyle = '#1aff66';
+    ctx.shadowColor = '#1aff66';
+    ctx.shadowBlur = 12;
+    ctx.lineWidth = 2.1;
+    ctx.beginPath();
+
+    for (let i = 0; i < N; i++) {
+      const vx = STATE.timeBuf[i] * scaleFactor;
+      const vy = STATE.rightBuf[i] * scaleFactor;
+      const px = cx + vx * radius;
+      const py = cy - vy * radius;
+      if (i === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = '#d4ffcc';
+    ctx.lineWidth = 0.85;
+    ctx.stroke();
+    ctx.restore();
+
+    const ratioTxt = STATE.useLiveMic
+      ? (STATE.hasStereoMic ? 'STEREO L/R' : '90° QUADRATURE')
+      : `RATIO ${XY_RATIOS[STATE.xyRatioIdx].label}`;
+    if (ui.hudPrimaryReadout) {
+      ui.hudPrimaryReadout.textContent = `X-Y LISSAJOUS // ${ratioTxt}`;
+    }
+    if (ui.hudScaleLeft) {
+      ui.hudScaleLeft.textContent = `VOLTS: ${STATE.voltsDiv.toFixed(2)} V/div | PHASE: ${STATE.xyPhaseDeg === 0 ? 'AUTO' : STATE.xyPhaseDeg + '°'}`;
+    }
+    if (ui.hudScaleRight) {
+      ui.hudScaleRight.textContent = `PERSISTENCE: ${Math.round((1 - STATE.xyPersistence) * 100)}%`;
+    }
+  }
+
+  function renderAcousticSonar() {
+    ctx.fillStyle = '#030d06';
+    ctx.fillRect(0, 0, cw, ch);
+
+    const padX = 16;
+    const topY = 34;
+    const usableH = ch - topY - 24;
+    const radarH = Math.floor(usableH * 0.56);
+    const wfY = topY + radarH + 10;
+    const wfH = usableH - radarH - 10;
+    const plotW = cw - padX * 2;
+
+    // 1. TOP HALF: 120-DEGREE SWEEPING SONAR SECTOR
+    const originX = padX + plotW / 2;
+    const originY = topY + radarH - 8;
+    const maxR = Math.min(plotW * 0.46, radarH - 12);
+
+    ctx.save();
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.24)';
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.78)';
+    ctx.font = '10px monospace';
+    ctx.lineWidth = 1;
+
+    const startAng = -Math.PI / 2 - Math.PI / 3; // -60 deg from vertical
+    const endAng = -Math.PI / 2 + Math.PI / 3;   // +60 deg from vertical
+
+    // Range rings (0.5m increments)
+    const rings = 5;
+    for (let r = 1; r <= rings; r++) {
+      const frac = r / rings;
+      const rad = maxR * frac;
+      ctx.beginPath();
+      ctx.arc(originX, originY, rad, startAng, endAng);
+      ctx.stroke();
+
+      const distLabel = `${(frac * STATE.sonarMaxMeters).toFixed(1)}m`;
+      ctx.fillText(distLabel, originX + Math.cos(endAng) * rad + 4, originY + Math.sin(endAng) * rad + 3);
+    }
+
+    // Radial sector lines
+    for (let deg = -60; deg <= 60; deg += 30) {
+      const a = ((deg - 90) * Math.PI) / 180;
+      ctx.beginPath();
+      ctx.moveTo(originX, originY);
+      ctx.lineTo(originX + Math.cos(a) * maxR, originY + Math.sin(a) * maxR);
+      ctx.stroke();
+    }
+
+    // Sweeping radar beam line
+    const sweepPeriod = 2200;
+    const sweepNorm = Math.sin((performance.now() / sweepPeriod) * Math.PI * 2);
+    const sweepAngle = -Math.PI / 2 + sweepNorm * (Math.PI / 3);
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.55)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(originX, originY);
+    ctx.lineTo(originX + Math.cos(sweepAngle) * maxR, originY + Math.sin(sweepAngle) * maxR);
+    ctx.stroke();
+
+    // Plot Acoustic Echo Blips
+    const bins = STATE.sonarProfile.length;
+    let peakVal = 0;
+    let peakDist = 0;
+
+    for (let b = 2; b < bins; b++) {
+      const intensity = STATE.sonarProfile[b];
+      const frac = b / bins;
+      const dist = frac * STATE.sonarMaxMeters;
+
+      if (intensity > peakVal && dist >= 0.10) {
+        peakVal = intensity;
+        peakDist = dist;
+      }
+
+      if (intensity > 0.08) {
+        const r = frac * maxR;
+        ctx.strokeStyle = intensity > 0.58
+          ? `rgba(210, 255, 195, ${Math.min(1, intensity)})`
+          : `rgba(26, 255, 102, ${Math.min(0.95, intensity)})`;
+        ctx.lineWidth = intensity > 0.52 ? 4.0 : 2.2;
+        ctx.beginPath();
+        ctx.arc(originX, originY, r, startAng + 0.06, endAng - 0.06);
+        ctx.stroke();
+      }
+    }
+
+    STATE.peakTargetStrength = peakVal;
+    if (peakVal > 0.18) {
+      STATE.peakTargetMeters = peakDist;
+      const targetR = (peakDist / STATE.sonarMaxMeters) * maxR;
+      ctx.strokeStyle = '#ffb000';
+      ctx.shadowColor = '#ffb000';
+      ctx.shadowBlur = 8;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(originX, originY - targetR, 7, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+    } else {
+      STATE.peakTargetMeters = 0;
+    }
+
+    // Transducer origin dot
+    ctx.fillStyle = '#1aff66';
+    ctx.beginPath();
+    ctx.arc(originX, originY, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    // 2. BOTTOM HALF: SCROLLING SONAR WATERFALL (TIME VS DISTANCE)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.35)';
+    ctx.strokeRect(padX, wfY, plotW, wfH);
+
+    if (!STATE.frozen) {
+      STATE.sonarWaterfall.push(new Float32Array(STATE.sonarProfile));
+      const maxCols = Math.floor(plotW / 3);
+      while (STATE.sonarWaterfall.length > maxCols) {
+        STATE.sonarWaterfall.shift();
+      }
+    }
+
+    const histLen = STATE.sonarWaterfall.length;
+    const colW = plotW / Math.max(1, Math.floor(plotW / 3));
+    const rowSteps = 64;
+    const cellH = wfH / rowSteps;
+
+    for (let c = 0; c < histLen; c++) {
+      const colData = STATE.sonarWaterfall[c];
+      const x = padX + c * colW;
+      for (let r = 0; r < rowSteps; r++) {
+        const binIdx = Math.floor((r / rowSteps) * colData.length);
+        const val = colData[binIdx];
+        if (val > 0.08) {
+          const y = wfY + wfH - (r + 1) * cellH;
+          if (val > 0.62) {
+            ctx.fillStyle = `rgba(255, 176, 0, ${Math.min(1, val)})`;
+          } else {
+            ctx.fillStyle = `rgba(26, 255, 102, ${Math.min(0.95, val * 1.15)})`;
+          }
+          ctx.fillRect(x, y, Math.ceil(colW), Math.ceil(cellH));
+        }
+      }
+    }
+
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.85)';
+    ctx.font = '10px monospace';
+    ctx.fillText('SONAR WATERFALL (NEAR = BOTTOM / FAR = TOP)', padX + 6, wfY + 12);
+    ctx.restore();
+
+    // HUD Updates
+    const band = getSonarBand();
+    const targetLabel = STATE.peakTargetMeters > 0
+      ? `ECHO LOCK: ${STATE.peakTargetMeters.toFixed(2)} m (${Math.round(STATE.peakTargetMeters * 100)} cm)`
+      : 'ECHO LOCK: SCANNING...';
+    if (ui.hudPrimaryReadout) ui.hudPrimaryReadout.textContent = targetLabel;
+    if (ui.hudScaleLeft) ui.hudScaleLeft.textContent = `BAND: ${band.label} | RANGE: ${STATE.sonarMaxMeters.toFixed(2)} m`;
+    if (ui.hudScaleRight) ui.hudScaleRight.textContent = `MTI FILTER: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'} | GAIN: ${STATE.sonarGain.toFixed(1)}x`;
+  }
+
+  // =========================================================================
+  // 8. CRASH-PROOF 60FPS MAIN RENDER LOOP WITH LIVE FPS COUNTER
+  // =========================================================================
+  let lastFrameTime = performance.now();
+  let fpsFrames = 0;
+  let fpsLastUpdate = performance.now();
+
+  function renderTick(now) {
+    try {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+      lastFrameTime = now;
+
+      // Update live FPS readout every 400ms
+      fpsFrames++;
+      if (now - fpsLastUpdate >= 400) {
+        const fps = Math.round((fpsFrames * 1000) / (now - fpsLastUpdate));
+        if (ui.hudFps) ui.hudFps.textContent = `${fps} FPS`;
+        fpsFrames = 0;
+        fpsLastUpdate = now;
+      }
+
+      if (!STATE.frozen) {
+        if (STATE.mode === 'sonar') {
+          if (STATE.useLiveMic) {
+            if (now - STATE.lastChirpTime > 75) {
+              processLiveSonarFrame();
+              emitSonarChirp();
+              STATE.lastChirpTime = now;
+            }
+          } else {
+            updateSimulatedSonar(dt);
+          }
+        } else {
+          if (STATE.useLiveMic) {
+            acquireMicSignal();
+          } else {
+            generateSyntheticSignal(dt);
+          }
+          computeSignalMetrics(STATE.timeBuf);
+        }
+      }
+
+      if (STATE.mode === 'scope') {
+        renderOscilloscope();
+      } else if (STATE.mode === 'xy') {
+        renderXYLissajous();
+      } else if (STATE.mode === 'sonar') {
+        renderAcousticSonar();
+      }
+    } catch (err) {
+      console.error('ECHO-SCOPE Render Error:', err);
+      setStatus(`RENDER RECOVERED: ${err.message}`, true);
+    }
+
+    requestAnimationFrame(renderTick);
+  }
+
+  // Start render loop immediately on load (requires zero user gesture)
+  requestAnimationFrame(renderTick);
+
+  // =========================================================================
+  // 9. UI EVENT BINDINGS (WITH EXPLICIT NULL CHECKS)
+  // =========================================================================
+  document.querySelectorAll('.tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.mode = btn.dataset.mode || 'scope';
+
+      if (ui.controlsScope) ui.controlsScope.classList.toggle('hidden', STATE.mode !== 'scope');
+      if (ui.controlsXY) ui.controlsXY.classList.toggle('hidden', STATE.mode !== 'xy');
+      if (ui.controlsSonar) ui.controlsSonar.classList.toggle('hidden', STATE.mode !== 'sonar');
+
+      const labels = {
+        scope: 'MODE 1: OSCILLOSCOPE',
+        xy: 'MODE 2: X-Y LISSAJOUS',
+        sonar: 'MODE 3: ACOUSTIC SONAR'
+      };
+      if (ui.hudMode) ui.hudMode.textContent = labels[STATE.mode] || 'MODE 1';
+
+      ctx.fillStyle = '#030d06';
+      ctx.fillRect(0, 0, cw, ch);
+      updateMonitorSynth();
+    });
+  });
+
+  if (ui.btnSourceToggle) {
+    ui.btnSourceToggle.addEventListener('click', () => {
+      if (STATE.useLiveMic) disableLiveMic();
+      else enableLiveMic();
+    });
+  }
+
+  if (ui.btnMonitorAudio) {
+    ui.btnMonitorAudio.addEventListener('click', () => {
+      STATE.monitorAudio = !STATE.monitorAudio;
+      ui.btnMonitorAudio.textContent = `MONITOR AUDIO: ${STATE.monitorAudio ? 'ON' : 'OFF'}`;
+      ui.btnMonitorAudio.classList.toggle('live-active', STATE.monitorAudio);
+      updateMonitorSynth();
+    });
+  }
+
+  function toggleFreeze() {
+    STATE.frozen = !STATE.frozen;
+    if (ui.btnFreeze) {
+      ui.btnFreeze.textContent = STATE.frozen ? 'FROZEN [SPACE]' : 'FREEZE [SPACE]';
+      ui.btnFreeze.classList.toggle('amber-active', STATE.frozen);
+    }
+    setStatus(STATE.frozen ? 'TRACE FROZEN // Press SPACE to resume.' : 'LIVE SWEEP RESUMED.');
+  }
+
+  if (ui.btnFreeze) ui.btnFreeze.addEventListener('click', toggleFreeze);
+  window.addEventListener('keydown', (e) => {
+    if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+      e.preventDefault();
+      toggleFreeze();
+    }
+  });
+
+  // Mode 1 Sliders & Buttons
+  if (ui.btnToggleFFT) {
+    ui.btnToggleFFT.addEventListener('click', () => {
+      STATE.showFFT = !STATE.showFFT;
+      ui.btnToggleFFT.textContent = `FFT SPLIT: ${STATE.showFFT ? 'ON' : 'OFF'}`;
+    });
+  }
+
+  if (ui.sliderTimeDiv && ui.valTimeDiv) {
+    ui.sliderTimeDiv.addEventListener('input', (e) => {
+      STATE.timeDivMs = parseFloat(e.target.value);
+      ui.valTimeDiv.textContent = `${STATE.timeDivMs.toFixed(1)} ms/div`;
+    });
+  }
+
+  if (ui.sliderVoltsDiv && ui.valVoltsDiv) {
+    ui.sliderVoltsDiv.addEventListener('input', (e) => {
+      STATE.voltsDiv = parseFloat(e.target.value);
+      ui.valVoltsDiv.textContent = `${STATE.voltsDiv.toFixed(2)} V/div`;
+    });
+  }
+
+  if (ui.sliderTrigLevel && ui.valTrigLevel) {
+    ui.sliderTrigLevel.addEventListener('input', (e) => {
+      STATE.triggerLevel = parseFloat(e.target.value);
+      const sign = STATE.triggerLevel >= 0 ? '+' : '';
+      ui.valTrigLevel.textContent = `${sign}${STATE.triggerLevel.toFixed(2)} V`;
+    });
+  }
+
+  document.querySelectorAll('#waveSelector .pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#waveSelector .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.synthWave = btn.dataset.wave || 'sine';
+      updateMonitorSynth();
+    });
+  });
+
+  if (ui.sliderSynthFreq && ui.valSynthFreq) {
+    ui.sliderSynthFreq.addEventListener('input', (e) => {
+      STATE.synthFreq = parseInt(e.target.value, 10);
+      ui.valSynthFreq.textContent = `${STATE.synthFreq} Hz`;
+      updateMonitorSynth();
+    });
+  }
+
+  function captureGhost() {
+    const scaleFactor = 0.50 / STATE.voltsDiv;
+    const trigOffset = findRisingEdgeTrigger(STATE.timeBuf, STATE.triggerLevel, scaleFactor);
+    const snapLen = 1024;
+    const snap = new Float32Array(snapLen);
+    for (let i = 0; i < snapLen; i++) {
+      const idx = Math.min(STATE.timeBuf.length - 1, trigOffset + i);
+      snap[i] = STATE.timeBuf[idx];
+    }
+    STATE.ghostBuffer = snap;
+    STATE.showGhost = true;
+
+    try {
+      localStorage.setItem(GHOST_STORAGE_KEY, JSON.stringify(Array.from(snap).map((v) => Number(v.toFixed(4)))));
+    } catch (_) {}
+
+    if (ui.btnToggleGhost) {
+      ui.btnToggleGhost.textContent = 'GHOST: ON';
+      ui.btnToggleGhost.classList.add('amber-active');
+    }
+    if (ui.hudGhost) ui.hudGhost.classList.remove('hidden');
+    setStatus('GHOST REFERENCE CAPTURED // Saved to localStorage & overlaid in amber.');
+  }
+
+  if (ui.btnCaptureGhost) ui.btnCaptureGhost.addEventListener('click', captureGhost);
+  if (ui.btnToggleGhost) {
+    ui.btnToggleGhost.addEventListener('click', () => {
+      if (!STATE.ghostBuffer) {
+        captureGhost();
+        return;
+      }
+      STATE.showGhost = !STATE.showGhost;
+      ui.btnToggleGhost.textContent = `GHOST: ${STATE.showGhost ? 'ON' : 'OFF'}`;
+      ui.btnToggleGhost.classList.toggle('amber-active', STATE.showGhost);
+      if (ui.hudGhost) ui.hudGhost.classList.toggle('hidden', !STATE.showGhost);
+    });
+  }
+
+  // Mode 2 X-Y Controls
+  document.querySelectorAll('#xyRatioSelector .pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#xyRatioSelector .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.xyRatioIdx = parseInt(btn.dataset.ratio || '2', 10);
+    });
+  });
+
+  if (ui.sliderXYPhase && ui.valXYPhase) {
+    ui.sliderXYPhase.addEventListener('input', (e) => {
+      STATE.xyPhaseDeg = parseInt(e.target.value, 10);
+      ui.valXYPhase.textContent = STATE.xyPhaseDeg === 0 ? 'AUTO DRIFT' : `${STATE.xyPhaseDeg}°`;
+    });
+  }
+
+  if (ui.sliderXYPersist && ui.valXYPersist) {
+    ui.sliderXYPersist.addEventListener('input', (e) => {
+      STATE.xyPersistence = parseFloat(e.target.value);
+      const label = STATE.xyPersistence < 0.09 ? 'MAX' : STATE.xyPersistence < 0.2 ? 'HIGH' : 'MED';
+      ui.valXYPersist.textContent = label;
+    });
+  }
+
+  // Mode 3 Sonar Controls
+  document.querySelectorAll('#sonarBandSelector .pill-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#sonarBandSelector .pill-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.sonarBand = btn.dataset.band || 'audible';
+      STATE.sonarBaseline = null;
+      setStatus(`SONAR CHIRP BAND: ${getSonarBand().label}`);
+    });
+  });
+
+  if (ui.sliderSonarGain && ui.valSonarGain) {
+    ui.sliderSonarGain.addEventListener('input', (e) => {
+      STATE.sonarGain = parseFloat(e.target.value);
+      ui.valSonarGain.textContent = `${STATE.sonarGain.toFixed(1)}x`;
+    });
+  }
+
+  if (ui.sliderSonarRange && ui.valSonarRange) {
+    ui.sliderSonarRange.addEventListener('input', (e) => {
+      STATE.sonarMaxMeters = parseFloat(e.target.value);
+      ui.valSonarRange.textContent = `${STATE.sonarMaxMeters.toFixed(2)} m`;
+    });
+  }
+
+  if (ui.btnAutoSubtract) {
+    ui.btnAutoSubtract.addEventListener('click', () => {
+      STATE.sonarAutoSubtract = !STATE.sonarAutoSubtract;
+      ui.btnAutoSubtract.textContent = `AUTO-SUBTRACT ROOM: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'}`;
+      ui.btnAutoSubtract.classList.toggle('live-active', STATE.sonarAutoSubtract);
+    });
+  }
+
+  if (ui.btnCalibrateSonar) {
+    ui.btnCalibrateSonar.addEventListener('click', () => {
+      STATE.sonarBaseline = new Float32Array(STATE.sonarProfile);
+      setStatus('SONAR BASELINE CALIBRATED // Static room echoes subtracted.');
+    });
+  }
+
+  if (ui.btnEngageLiveSonar) {
+    ui.btnEngageLiveSonar.addEventListener('click', () => {
+      if (STATE.useLiveMic) disableLiveMic();
+      else enableLiveMic();
+    });
+  }
+
+  // CSV Export
+  if (ui.btnExportCSV) {
+    ui.btnExportCSV.addEventListener('click', () => {
+      let csv = '';
+      let filename = '';
+      if (STATE.mode === 'sonar') {
+        csv = 'bin,distance_m,echo_intensity\n';
+        for (let i = 0; i < STATE.sonarProfile.length; i++) {
+          const d = ((i / STATE.sonarProfile.length) * STATE.sonarMaxMeters).toFixed(4);
+          csv += `${i},${d},${STATE.sonarProfile[i].toFixed(6)}\n`;
+        }
+        filename = `echoscope_sonar_${Date.now()}.csv`;
+      } else {
+        csv = 'sample,time_ms,ch_x,ch_y\n';
+        for (let i = 0; i < 1024; i++) {
+          const tMs = ((i / STATE.sampleRate) * 1000).toFixed(5);
+          csv += `${i},${tMs},${STATE.timeBuf[i].toFixed(6)},${STATE.rightBuf[i].toFixed(6)}\n`;
+        }
+        filename = `echoscope_waveform_${Date.now()}.csv`;
+      }
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setStatus(`EXPORTED ${filename}`);
+    });
+  }
+});
+</script>
+</body>
+</html>
