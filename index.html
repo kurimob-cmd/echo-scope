@@ -599,15 +599,23 @@
           <input type="range" id="sliderSonarRange" min="1.0" max="2.5" step="0.25" value="2.5" />
         </div>
 
+        <div class="slider-row">
+          <div class="slider-header">
+            <span>CFAR NOISE GATE / SHARPNESS</span>
+            <span id="valSonarGate">22%</span>
+          </div>
+          <input type="range" id="sliderSonarGate" min="0.02" max="0.65" step="0.02" value="0.22" />
+        </div>
+
         <div class="btn-grid-2">
-          <button class="hw-btn live-active" id="btnAutoSubtract">AUTO-SUBTRACT ROOM: ON</button>
+          <button class="hw-btn live-active" id="btnAutoSubtract">MTI CLUTTER: ON</button>
           <button class="hw-btn" id="btnCalibrateSonar">CALIBRATE BASELINE</button>
         </div>
 
         <button class="hw-btn" id="btnEngageLiveSonar" style="width:100%;">ACTIVATE LIVE MIC + CHIRP</button>
 
         <div class="info-note">
-          <strong>AUDIBLE 10-14kHz</strong> avoids laptop/phone hardware high-frequency cutoff filters. Wave your hand <strong>0.1m–2.0m</strong> in front of your speakers/mic.
+          <strong>I/Q Envelope DSP:</strong> Extracts ringing-free reflection spikes. Raise <strong>CFAR Noise Gate</strong> to eliminate room clutter and isolate crisp hand/object arcs.
         </div>
       </div>
 
@@ -676,6 +684,8 @@ document.addEventListener('DOMContentLoaded', () => {
     valSonarGain: $('valSonarGain'),
     sliderSonarRange: $('sliderSonarRange'),
     valSonarRange: $('valSonarRange'),
+    sliderSonarGate: $('sliderSonarGate'),
+    valSonarGate: $('valSonarGate'),
     btnAutoSubtract: $('btnAutoSubtract'),
     btnCalibrateSonar: $('btnCalibrateSonar'),
     btnEngageLiveSonar: $('btnEngageLiveSonar'),
@@ -715,21 +725,21 @@ document.addEventListener('DOMContentLoaded', () => {
     xyRatioIdx: 2,
     xyPhaseDeg: 0,
     xyPersistence: 0.12,
-    hasStereoMic: false,
-
-    // Mode 3: Acoustic Sonar
+    // Mode 3: Acoustic Sonar (High-Resolution I/Q Envelope DSP)
     sonarBand: 'audible', // 'audible' (10-14kHz) | 'ultrasonic' (17-20kHz)
     sonarGain: 4.5,
     sonarMaxMeters: 2.5,
+    sonarNoiseGate: 0.22,
     sonarAutoSubtract: true,
     sonarBaseline: null,
-    sonarMovingAvg: new Float32Array(256),
-    sonarProfile: new Float32Array(256),
+    sonarMovingAvg: new Float32Array(360),
+    sonarProfile: new Float32Array(360),
     sonarWaterfall: [],
     lastChirpTime: 0,
     simTargetPhase: 0,
     peakTargetMeters: 0,
     peakTargetStrength: 0,
+    detectedTargets: [],
 
     // Active Signal Buffers
     timeBuf: new Float32Array(4096),
@@ -790,7 +800,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let analyserR = null;
   let monitorOsc = null;
   let monitorGain = null;
-  let activeChirpTemplate = null;
+  let activeChirpI = null;
+  let activeChirpQ = null;
 
   function ensureAudioContext() {
     if (!audioCtx) {
@@ -940,7 +951,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================================================
-  // 5. ACOUSTIC SONAR CHIRP EMITTER & MATCHED-FILTER DSP
+  // 5. ACOUSTIC SONAR CHIRP EMITTER & I/Q QUADRATURE MATCHED-FILTER DSP
   // =========================================================================
   function getSonarBand() {
     return STATE.sonarBand === 'ultrasonic'
@@ -953,22 +964,34 @@ document.addEventListener('DOMContentLoaded', () => {
       const ac = ensureAudioContext();
       const sr = ac.sampleRate;
       const { fStart, fEnd } = getSonarBand();
-      const durationSec = 0.015; // 15ms Linear FM chirp pulse
+      const durationSec = 0.014; // 14ms Linear FM chirp for wide bandwidth & sharp range resolution
       const numSamples = Math.floor(sr * durationSec);
       const buffer = ac.createBuffer(1, numSamples, sr);
-      const data = buffer.getChannelData(0);
+      const txData = buffer.getChannelData(0);
 
+      // Generate complex analytic I/Q matched-filter templates (In-Phase & Quadrature)
+      const tplI = new Float32Array(numSamples);
+      const tplQ = new Float32Array(numSamples);
       const sweepRate = (fEnd - fStart) / durationSec;
+
       for (let i = 0; i < numSamples; i++) {
         const t = i / sr;
         const phase = 2 * Math.PI * (fStart * t + 0.5 * sweepRate * t * t);
-        const hann = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (numSamples - 1)));
-        // Safe comfortable volume gain (0.15) when monitor audio is off, 0.35 when live sonar is engaged
-        const outGain = STATE.useLiveMic ? 0.35 : 0.15;
-        data[i] = Math.sin(phase) * hann * outGain;
+        // Blackman-Harris / Hann window suppresses correlation sidelobes for razor-sharp spikes
+        const w = 0.5 * (1 - Math.cos((2 * Math.PI * i) / (numSamples - 1)));
+        const inPhase = Math.sin(phase) * w;
+        const quadPhase = Math.cos(phase) * w;
+
+        tplI[i] = inPhase;
+        tplQ[i] = quadPhase;
+
+        const outGain = STATE.useLiveMic ? 0.36 : 0.14;
+        txData[i] = inPhase * outGain;
       }
 
-      activeChirpTemplate = data;
+      activeChirpI = tplI;
+      activeChirpQ = tplQ;
+
       const src = ac.createBufferSource();
       src.buffer = buffer;
       src.connect(ac.destination);
@@ -976,37 +999,109 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (_) {}
   }
 
+  function sharpenAndGateProfile(rawBins) {
+    const bins = STATE.sonarProfile.length;
+    const gate = STATE.sonarNoiseGate;
+    const processed = new Float32Array(bins);
+
+    for (let b = 0; b < bins; b++) {
+      const dist = (b / bins) * STATE.sonarMaxMeters;
+      let val = rawBins[b];
+
+      // Suppress direct speaker-to-mic acoustic coupling (< 8cm)
+      if (dist < 0.08) val = 0;
+      else if (dist < 0.14) val *= (dist - 0.08) / 0.06;
+
+      // Update adaptive EMA background clutter model
+      STATE.sonarMovingAvg[b] = STATE.sonarMovingAvg[b] * 0.90 + val * 0.10;
+
+      if (STATE.sonarBaseline) {
+        val = Math.max(0, val - STATE.sonarBaseline[b] * 1.15);
+      }
+      if (STATE.sonarAutoSubtract) {
+        val = Math.max(0, val - STATE.sonarMovingAvg[b] * 0.96) * 1.65;
+      }
+
+      // CFAR-style adaptive local noise threshold + non-linear contrast expansion
+      const localFloor = gate * (0.65 + 0.35 * (b / bins));
+      if (val <= localFloor) {
+        val = 0;
+      } else {
+        // Rescale above threshold and apply gamma contrast curve to sharpen object edges
+        const normAbove = (val - localFloor) / Math.max(0.05, 1.0 - localFloor);
+        val = Math.pow(Math.min(1.2, normAbove), 1.35);
+      }
+      processed[b] = Math.min(1.0, val);
+    }
+
+    // Non-maximum peak sharpening pass (suppresses broad skirts around sharp reflections)
+    const sharpened = new Float32Array(bins);
+    for (let b = 1; b < bins - 1; b++) {
+      const prev = processed[b - 1];
+      const curr = processed[b];
+      const next = processed[b + 1];
+      if (curr >= prev && curr >= next) {
+        sharpened[b] = curr;
+      } else {
+        sharpened[b] = curr * 0.42;
+      }
+    }
+
+    // Extract distinct target peaks for HUD callouts
+    const targets = [];
+    for (let b = 4; b < bins - 4; b++) {
+      const v = sharpened[b];
+      if (v > 0.25 && v >= sharpened[b - 1] && v >= sharpened[b + 1] && v >= sharpened[b - 2] && v >= sharpened[b + 2]) {
+        const d = (b / bins) * STATE.sonarMaxMeters;
+        if (targets.length === 0 || Math.abs(d - targets[targets.length - 1].dist) > 0.14) {
+          targets.push({ dist: d, strength: v });
+        }
+      }
+    }
+    targets.sort((a, b) => b.strength - a.strength);
+    STATE.detectedTargets = targets.slice(0, 3);
+
+    for (let b = 0; b < bins; b++) {
+      STATE.sonarProfile[b] = STATE.sonarProfile[b] * 0.25 + sharpened[b] * 0.75;
+    }
+  }
+
   function processLiveSonarFrame() {
-    if (!analyserL || !activeChirpTemplate) return;
+    if (!analyserL || !activeChirpI || !activeChirpQ) return;
 
     analyserL.getFloatTimeDomainData(STATE.timeBuf);
     const rx = STATE.timeBuf;
-    const tpl = activeChirpTemplate;
-    const tplLen = tpl.length;
+    const tplI = activeChirpI;
+    const tplQ = activeChirpQ;
+    const tplLen = tplI.length;
     const sr = STATE.sampleRate;
     const speedOfSound = 343.0;
 
-    // 2nd-order high-pass filter to reject speech, fans, and low-frequency room rumble
+    // 2nd-order high-pass filter (>8kHz) to eliminate low-frequency speech/fan interference
     const hp = new Float32Array(rx.length);
     for (let i = 2; i < rx.length; i++) {
-      hp[i] = rx[i] - 1.75 * rx[i - 1] + 0.78 * rx[i - 2];
+      hp[i] = rx[i] - 1.78 * rx[i - 1] + 0.81 * rx[i - 2];
     }
 
-    // Matched-filter cross-correlation across the captured 4096-sample (~85ms) window
+    // Complex I/Q Matched Filter -> Analytic Envelope sqrt(I^2 + Q^2)
+    // Eliminates carrier oscillation fringes so echoes appear as single solid peaks
     const maxLag = hp.length - tplLen;
-    const corr = new Float32Array(maxLag);
+    const env = new Float32Array(maxLag);
     let directPeakIdx = 0;
     let directPeakVal = 0;
 
     for (let lag = 0; lag < maxLag; lag++) {
-      let sum = 0;
+      let sumI = 0;
+      let sumQ = 0;
       for (let k = 0; k < tplLen; k += 2) {
-        sum += hp[lag + k] * tpl[k];
+        const s = hp[lag + k];
+        sumI += s * tplI[k];
+        sumQ += s * tplQ[k];
       }
-      const mag = Math.abs(sum);
-      corr[lag] = mag;
-      // Locate strongest direct speaker-to-mic acoustic coupling peak as 0.0m reference
-      if (lag < maxLag - 400 && mag > directPeakVal) {
+      const mag = Math.hypot(sumI, sumQ);
+      env[lag] = mag;
+
+      if (lag < maxLag - 500 && mag > directPeakVal) {
         directPeakVal = mag;
         directPeakIdx = lag;
       }
@@ -1014,64 +1109,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const bins = STATE.sonarProfile.length;
     const rawProfile = new Float32Array(bins);
-    const norm = directPeakVal > 0.0005 ? 1.0 / (directPeakVal * 0.32) : 1.0;
+    const norm = directPeakVal > 0.0004 ? 1.0 / (directPeakVal * 0.28) : 1.0;
 
     for (let b = 0; b < bins; b++) {
       const distMeters = (b / bins) * STATE.sonarMaxMeters;
       const sampleOffset = directPeakIdx + Math.floor(((distMeters * 2) / speedOfSound) * sr);
-      if (sampleOffset >= corr.length) break;
+      if (sampleOffset >= env.length) break;
 
-      const c0 = corr[Math.max(0, sampleOffset - 1)];
-      const c1 = corr[sampleOffset];
-      const c2 = corr[Math.min(corr.length - 1, sampleOffset + 1)];
-      const env = Math.max(c0, c1, c2);
+      const e0 = env[Math.max(0, sampleOffset - 1)];
+      const e1 = env[sampleOffset];
+      const e2 = env[Math.min(env.length - 1, sampleOffset + 1)];
+      const peakEnv = Math.max(e0, e1, e2);
 
-      // Inverse-square distance compensation
-      const rangeGain = 1.0 + Math.pow(distMeters, 1.3) * 3.0;
-      rawProfile[b] = env * norm * rangeGain * (STATE.sonarGain * 0.25);
+      // Acoustic spreading compensation
+      const rangeGain = 1.0 + Math.pow(distMeters, 1.35) * 3.2;
+      rawProfile[b] = peakEnv * norm * rangeGain * (STATE.sonarGain * 0.26);
     }
 
-    for (let b = 0; b < bins; b++) {
-      const dist = (b / bins) * STATE.sonarMaxMeters;
-      let val = rawProfile[b];
-
-      // Blank immediate direct speaker ringdown (< 9cm)
-      if (dist < 0.09) val = 0;
-      else if (dist < 0.16) val *= (dist - 0.09) / 0.07;
-
-      // Update slow temporal moving average for MTI clutter filter
-      STATE.sonarMovingAvg[b] = STATE.sonarMovingAvg[b] * 0.91 + val * 0.09;
-
-      if (STATE.sonarBaseline) {
-        val = Math.max(0, val - STATE.sonarBaseline[b] * 1.1);
-      }
-      if (STATE.sonarAutoSubtract) {
-        val = Math.max(0, val - STATE.sonarMovingAvg[b] * 0.95) * 1.5;
-      }
-
-      const clamped = Math.min(1.0, val);
-      STATE.sonarProfile[b] = STATE.sonarProfile[b] * 0.35 + clamped * 0.65;
-    }
+    sharpenAndGateProfile(rawProfile);
   }
 
   function updateSimulatedSonar(dt) {
-    STATE.simTargetPhase += dt * 1.35;
+    STATE.simTargetPhase += dt * 1.25;
     const bins = STATE.sonarProfile.length;
-    const handMeters = 0.95 + Math.sin(STATE.simTargetPhase) * 0.60;
-    const backWallMeters = 2.10;
+    const handMeters = 0.85 + Math.sin(STATE.simTargetPhase) * 0.55;
+    const secondObjMeters = 1.65;
+    const backWallMeters = 2.25;
+    const rawSim = new Float32Array(bins);
 
     for (let b = 0; b < bins; b++) {
       const d = (b / bins) * STATE.sonarMaxMeters;
-      const targetEcho = Math.exp(-Math.pow((d - handMeters) / 0.08, 2)) * 0.92;
-      const wallEcho = Math.exp(-Math.pow((d - backWallMeters) / 0.11, 2)) * (STATE.sonarAutoSubtract ? 0.15 : 0.45);
-      const floorNoise = Math.random() * 0.025;
-      let val = (targetEcho + wallEcho + floorNoise) * (STATE.sonarGain / 4.5);
-
-      if (STATE.sonarBaseline) {
-        val = Math.max(0, val - STATE.sonarBaseline[b]);
-      }
-      STATE.sonarProfile[b] = Math.min(1.0, val);
+      const handEcho = Math.exp(-Math.pow((d - handMeters) / 0.032, 2)) * 0.96;
+      const objEcho = Math.exp(-Math.pow((d - secondObjMeters) / 0.038, 2)) * 0.54;
+      const wallEcho = Math.exp(-Math.pow((d - backWallMeters) / 0.045, 2)) * (STATE.sonarAutoSubtract ? 0.14 : 0.62);
+      const clutter = Math.random() * 0.08;
+      rawSim[b] = (handEcho + objEcho + wallEcho + clutter) * (STATE.sonarGain / 4.5);
     }
+
+    sharpenAndGateProfile(rawSim);
   }
 
   // =========================================================================
@@ -1464,26 +1539,36 @@ document.addEventListener('DOMContentLoaded', () => {
     const padX = 16;
     const topY = 34;
     const usableH = ch - topY - 24;
-    const radarH = Math.floor(usableH * 0.56);
-    const wfY = topY + radarH + 10;
-    const wfH = usableH - radarH - 10;
+    const topSplitH = Math.floor(usableH * 0.58);
+    const wfY = topY + topSplitH + 10;
+    const wfH = usableH - topSplitH - 10;
     const plotW = cw - padX * 2;
 
-    // 1. TOP HALF: 120-DEGREE SWEEPING SONAR SECTOR
-    const originX = padX + plotW / 2;
-    const originY = topY + radarH - 8;
-    const maxR = Math.min(plotW * 0.46, radarH - 12);
+    // Split top half into Polar Sector Radar (Left 54%) & High-Res A-Scope (Right 46%)
+    const radarW = Math.floor(plotW * 0.53);
+    const aScopeX = padX + radarW + 10;
+    const aScopeW = plotW - radarW - 10;
 
+    // -----------------------------------------------------------------------
+    // 1. TOP-LEFT: HIGH-CONTRAST POLAR SONAR RADAR
+    // -----------------------------------------------------------------------
     ctx.save();
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.25)';
+    ctx.strokeRect(padX, topY, radarW, topSplitH);
+
+    const originX = padX + radarW / 2;
+    const originY = topY + topSplitH - 12;
+    const maxR = Math.min(radarW * 0.45, topSplitH - 22);
+
+    const startAng = -Math.PI / 2 - Math.PI / 3; // -60 deg
+    const endAng = -Math.PI / 2 + Math.PI / 3;   // +60 deg
+
     ctx.strokeStyle = 'rgba(26, 255, 102, 0.24)';
-    ctx.fillStyle = 'rgba(26, 255, 102, 0.78)';
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.8)';
     ctx.font = '10px monospace';
     ctx.lineWidth = 1;
 
-    const startAng = -Math.PI / 2 - Math.PI / 3; // -60 deg from vertical
-    const endAng = -Math.PI / 2 + Math.PI / 3;   // +60 deg from vertical
-
-    // Range rings (0.5m increments)
+    // Concentric range rings
     const rings = 5;
     for (let r = 1; r <= rings; r++) {
       const frac = r / rings;
@@ -1505,83 +1590,165 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.stroke();
     }
 
-    // Sweeping radar beam line
-    const sweepPeriod = 2200;
-    const sweepNorm = Math.sin((performance.now() / sweepPeriod) * Math.PI * 2);
+    // Sweeping radar beam
+    const sweepNorm = Math.sin((performance.now() / 2000) * Math.PI * 2);
     const sweepAngle = -Math.PI / 2 + sweepNorm * (Math.PI / 3);
-    ctx.strokeStyle = 'rgba(26, 255, 102, 0.55)';
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.48)';
+    ctx.lineWidth = 1.4;
     ctx.beginPath();
     ctx.moveTo(originX, originY);
     ctx.lineTo(originX + Math.cos(sweepAngle) * maxR, originY + Math.sin(sweepAngle) * maxR);
     ctx.stroke();
 
-    // Plot Acoustic Echo Blips
+    // Render razor-sharp acoustic echo arcs
     const bins = STATE.sonarProfile.length;
-    let peakVal = 0;
-    let peakDist = 0;
-
     for (let b = 2; b < bins; b++) {
       const intensity = STATE.sonarProfile[b];
-      const frac = b / bins;
-      const dist = frac * STATE.sonarMaxMeters;
-
-      if (intensity > peakVal && dist >= 0.10) {
-        peakVal = intensity;
-        peakDist = dist;
-      }
-
-      if (intensity > 0.08) {
-        const r = frac * maxR;
-        ctx.strokeStyle = intensity > 0.58
-          ? `rgba(210, 255, 195, ${Math.min(1, intensity)})`
-          : `rgba(26, 255, 102, ${Math.min(0.95, intensity)})`;
-        ctx.lineWidth = intensity > 0.52 ? 4.0 : 2.2;
+      if (intensity > 0.04) {
+        const r = (b / bins) * maxR;
+        if (intensity > 0.65) {
+          ctx.strokeStyle = `rgba(225, 255, 215, ${Math.min(1, intensity)})`;
+          ctx.shadowColor = '#1aff66';
+          ctx.shadowBlur = 8;
+          ctx.lineWidth = 3.2;
+        } else {
+          ctx.strokeStyle = `rgba(26, 255, 102, ${Math.min(0.95, intensity * 1.15)})`;
+          ctx.shadowBlur = 0;
+          ctx.lineWidth = 1.8;
+        }
         ctx.beginPath();
         ctx.arc(originX, originY, r, startAng + 0.06, endAng - 0.06);
         ctx.stroke();
       }
     }
+    ctx.shadowBlur = 0;
 
-    STATE.peakTargetStrength = peakVal;
-    if (peakVal > 0.18) {
-      STATE.peakTargetMeters = peakDist;
-      const targetR = (peakDist / STATE.sonarMaxMeters) * maxR;
+    // Highlight primary locked target on polar display
+    const primaryTarget = STATE.detectedTargets[0];
+    if (primaryTarget) {
+      STATE.peakTargetMeters = primaryTarget.dist;
+      STATE.peakTargetStrength = primaryTarget.strength;
+      const targetR = (primaryTarget.dist / STATE.sonarMaxMeters) * maxR;
+
       ctx.strokeStyle = '#ffb000';
       ctx.shadowColor = '#ffb000';
       ctx.shadowBlur = 8;
-      ctx.lineWidth = 2.2;
+      ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.arc(originX, originY - targetR, 7, 0, Math.PI * 2);
+      ctx.arc(originX, originY - targetR, 6, 0, Math.PI * 2);
       ctx.stroke();
       ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#ffb000';
+      ctx.fillText(`${Math.round(primaryTarget.dist * 100)}cm`, originX + 10, originY - targetR + 3);
     } else {
       STATE.peakTargetMeters = 0;
+      STATE.peakTargetStrength = 0;
     }
 
     // Transducer origin dot
     ctx.fillStyle = '#1aff66';
     ctx.beginPath();
-    ctx.arc(originX, originY, 4, 0, Math.PI * 2);
+    ctx.arc(originX, originY, 3.5, 0, Math.PI * 2);
     ctx.fill();
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.85)';
+    ctx.fillText('POLAR SONAR SECTOR', padX + 6, topY + 13);
     ctx.restore();
 
-    // 2. BOTTOM HALF: SCROLLING SONAR WATERFALL (TIME VS DISTANCE)
+    // -----------------------------------------------------------------------
+    // 2. TOP-RIGHT: HIGH-RESOLUTION A-SCOPE (RANGE VS ECHO INTENSITY SPIKES)
+    // -----------------------------------------------------------------------
+    ctx.save();
+    ctx.strokeStyle = 'rgba(26, 255, 102, 0.25)';
+    ctx.strokeRect(aScopeX, topY, aScopeW, topSplitH);
+
+    const aPadL = 8;
+    const aPadR = 8;
+    const aPadT = 20;
+    const aPadB = 18;
+    const innerW = aScopeW - aPadL - aPadR;
+    const innerH = topSplitH - aPadT - aPadB;
+    const baseLineY = topY + aPadT + innerH;
+
+    // Range grid lines on A-Scope
+    ctx.strokeStyle = '#0c2b16';
+    ctx.lineWidth = 1;
+    for (let g = 0; g <= 5; g++) {
+      const gx = Math.round(aScopeX + aPadL + (g / 5) * innerW) + 0.5;
+      ctx.beginPath();
+      ctx.moveTo(gx, topY + aPadT);
+      ctx.lineTo(gx, baseLineY);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(26, 255, 102, 0.65)';
+      ctx.font = '9px monospace';
+      const label = `${((g / 5) * STATE.sonarMaxMeters).toFixed(1)}m`;
+      ctx.fillText(label, gx - 10, baseLineY + 12);
+    }
+
+    // Filled A-Scope echo spike trace
+    ctx.beginPath();
+    ctx.moveTo(aScopeX + aPadL, baseLineY);
+    for (let b = 0; b < bins; b++) {
+      const px = aScopeX + aPadL + (b / (bins - 1)) * innerW;
+      const py = baseLineY - Math.min(1.0, STATE.sonarProfile[b]) * innerH;
+      ctx.lineTo(px, py);
+    }
+    ctx.lineTo(aScopeX + aPadL + innerW, baseLineY);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.18)';
+    ctx.fill();
+
+    // Crisp glowing A-Scope trace line
+    ctx.strokeStyle = '#1aff66';
+    ctx.shadowColor = '#1aff66';
+    ctx.shadowBlur = 7;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    for (let b = 0; b < bins; b++) {
+      const px = aScopeX + aPadL + (b / (bins - 1)) * innerW;
+      const py = baseLineY - Math.min(1.0, STATE.sonarProfile[b]) * innerH;
+      if (b === 0) ctx.moveTo(px, py);
+      else ctx.lineTo(px, py);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Annotate detected target spikes on A-Scope
+    STATE.detectedTargets.forEach((tgt, idx) => {
+      const tx = aScopeX + aPadL + (tgt.dist / STATE.sonarMaxMeters) * innerW;
+      const ty = baseLineY - Math.min(1.0, tgt.strength) * innerH;
+      ctx.fillStyle = idx === 0 ? '#ffb000' : '#d4ffcc';
+      ctx.beginPath();
+      ctx.arc(tx, ty, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.font = '9px monospace';
+      ctx.fillText(`${Math.round(tgt.dist * 100)}cm`, Math.min(aScopeX + aScopeW - 34, tx + 4), Math.max(topY + 26, ty - 4));
+    });
+
+    ctx.fillStyle = 'rgba(26, 255, 102, 0.85)';
+    ctx.font = '10px monospace';
+    ctx.fillText('A-SCOPE (I/Q ENVELOPE SPIKES)', aScopeX + 6, topY + 13);
+    ctx.restore();
+
+    // -----------------------------------------------------------------------
+    // 3. BOTTOM: HIGH-CONTRAST RANGE-TIME ECHOGRAM WATERFALL
+    // -----------------------------------------------------------------------
     ctx.save();
     ctx.strokeStyle = 'rgba(26, 255, 102, 0.35)';
     ctx.strokeRect(padX, wfY, plotW, wfH);
 
     if (!STATE.frozen) {
       STATE.sonarWaterfall.push(new Float32Array(STATE.sonarProfile));
-      const maxCols = Math.floor(plotW / 3);
+      const maxCols = Math.floor(plotW / 2);
       while (STATE.sonarWaterfall.length > maxCols) {
         STATE.sonarWaterfall.shift();
       }
     }
 
     const histLen = STATE.sonarWaterfall.length;
-    const colW = plotW / Math.max(1, Math.floor(plotW / 3));
-    const rowSteps = 64;
+    const colW = plotW / Math.max(1, Math.floor(plotW / 2));
+    const rowSteps = 90;
     const cellH = wfH / rowSteps;
 
     for (let c = 0; c < histLen; c++) {
@@ -1590,12 +1757,14 @@ document.addEventListener('DOMContentLoaded', () => {
       for (let r = 0; r < rowSteps; r++) {
         const binIdx = Math.floor((r / rowSteps) * colData.length);
         const val = colData[binIdx];
-        if (val > 0.08) {
+        if (val > 0.04) {
           const y = wfY + wfH - (r + 1) * cellH;
-          if (val > 0.62) {
-            ctx.fillStyle = `rgba(255, 176, 0, ${Math.min(1, val)})`;
+          if (val > 0.72) {
+            ctx.fillStyle = `rgba(235, 255, 225, ${Math.min(1, val)})`;
+          } else if (val > 0.42) {
+            ctx.fillStyle = `rgba(255, 176, 0, ${Math.min(0.95, val * 1.1)})`;
           } else {
-            ctx.fillStyle = `rgba(26, 255, 102, ${Math.min(0.95, val * 1.15)})`;
+            ctx.fillStyle = `rgba(26, 255, 102, ${Math.min(0.9, val * 1.4)})`;
           }
           ctx.fillRect(x, y, Math.ceil(colW), Math.ceil(cellH));
         }
@@ -1604,17 +1773,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     ctx.fillStyle = 'rgba(26, 255, 102, 0.85)';
     ctx.font = '10px monospace';
-    ctx.fillText('SONAR WATERFALL (NEAR = BOTTOM / FAR = TOP)', padX + 6, wfY + 12);
+    ctx.fillText('RANGE-TIME ECHOGRAM WATERFALL (NEAR = BOTTOM / FAR = TOP)', padX + 6, wfY + 13);
     ctx.restore();
 
     // HUD Updates
     const band = getSonarBand();
     const targetLabel = STATE.peakTargetMeters > 0
-      ? `ECHO LOCK: ${STATE.peakTargetMeters.toFixed(2)} m (${Math.round(STATE.peakTargetMeters * 100)} cm)`
-      : 'ECHO LOCK: SCANNING...';
+      ? `LOCK: ${STATE.peakTargetMeters.toFixed(2)} m (${Math.round(STATE.peakTargetMeters * 100)} cm)`
+      : 'LOCK: SCANNING...';
     if (ui.hudPrimaryReadout) ui.hudPrimaryReadout.textContent = targetLabel;
     if (ui.hudScaleLeft) ui.hudScaleLeft.textContent = `BAND: ${band.label} | RANGE: ${STATE.sonarMaxMeters.toFixed(2)} m`;
-    if (ui.hudScaleRight) ui.hudScaleRight.textContent = `MTI FILTER: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'} | GAIN: ${STATE.sonarGain.toFixed(1)}x`;
+    if (ui.hudScaleRight) ui.hudScaleRight.textContent = `MTI: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'} | GATE: ${Math.round(STATE.sonarNoiseGate * 100)}%`;
   }
 
   // =========================================================================
@@ -1870,10 +2039,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  if (ui.sliderSonarGate && ui.valSonarGate) {
+    ui.sliderSonarGate.addEventListener('input', (e) => {
+      STATE.sonarNoiseGate = parseFloat(e.target.value);
+      ui.valSonarGate.textContent = `${Math.round(STATE.sonarNoiseGate * 100)}%`;
+    });
+  }
+
   if (ui.btnAutoSubtract) {
     ui.btnAutoSubtract.addEventListener('click', () => {
       STATE.sonarAutoSubtract = !STATE.sonarAutoSubtract;
-      ui.btnAutoSubtract.textContent = `AUTO-SUBTRACT ROOM: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'}`;
+      ui.btnAutoSubtract.textContent = `MTI CLUTTER: ${STATE.sonarAutoSubtract ? 'ON' : 'OFF'}`;
       ui.btnAutoSubtract.classList.toggle('live-active', STATE.sonarAutoSubtract);
     });
   }
